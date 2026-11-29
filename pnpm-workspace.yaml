@@ -41,6 +41,10 @@ minimumReleaseAgeExclude:
   - playwright@1.63.0
   - electron@44.3.0
 
+# drizzle-kit 이 쓰는 옛 로더가 esbuild 0.18 에 묶여 있어 그 경로만 올린다 (GHSA-67mh-4wv8-2f99).
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
+
 allowBuilds:
   esbuild: true
 
