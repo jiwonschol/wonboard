@@ -442,8 +442,9 @@ export default function App({
         </button>
         <span className="app-spacer" />
         {onOpenWide && <button disabled={busy} onClick={async () => {
-          // Save first so the new tab reads the same text the panel shows.
-          if (!writer.readOnly) await writer.save();
+          // Save first so the new tab reads the same text the panel shows. If saving
+          // fails (for example another tab changed it), stay here with the visible text.
+          if (!writer.readOnly && !(await writer.save())) return;
           onOpenWide(draft.document.documentId);
         }}>{t("openWide")}</button>}
         <span className="local-mode">{t(storageMode === "desktop" ? "deviceStorage" : storageMode === "sites" ? "sitesStorage" : "noCloud")}</span>

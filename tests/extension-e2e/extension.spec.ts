@@ -167,4 +167,14 @@ test("side panel width offers a wide tab and keeps the format bar and photo widt
   expect(new URL(tab.url()).pathname).toBe("/index.html");
   await expect(tab.getByRole("textbox", { name: "Add title" })).toHaveValue("넓게 열 글");
   await expect(tab.getByRole("button", { name: "Open in a tab", exact: true })).toHaveCount(0);
+  await tab.close();
+
+  // 아직 저장하지 않은 빈 새 글을 넓게 열면 다른 글이 아니라 빈 새 글이 열린다.
+  await page.getByRole("button", { name: "New document", exact: true }).first().click();
+  await expect(title).toHaveValue("");
+  const openedBlank = context.waitForEvent("page");
+  await wide.click();
+  const blank = await openedBlank;
+  await expect(blank.getByRole("textbox", { name: "Add title" })).toHaveValue("", { timeout: 20000 });
+  await expect(blank.getByRole("textbox", { name: "Document body", exact: true })).toHaveText("");
 });

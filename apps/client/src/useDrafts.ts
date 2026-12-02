@@ -188,9 +188,10 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local", in
         if (!active) return;
         // A broken newest draft must not hide the healthy library entries.
         publishList(drafts);
-        const requested = initialDocumentId === undefined ? undefined
-          : drafts.find(d => d.document.documentId === initialDocumentId && d.document.trashedAt === undefined);
-        const candidate = requested ?? latestActiveDraft(drafts, localeRef.current);
+        // A requested document that was never saved (an untouched new draft) opens as a new
+        // draft, not as some other document.
+        const candidate = initialDocumentId === undefined ? latestActiveDraft(drafts, localeRef.current)
+          : drafts.find(d => d.document.documentId === initialDocumentId && d.document.trashedAt === undefined) ?? newDraft(locale);
         const first = candidate.document.revision > 0 ? await value.load(candidate) : candidate;
         const copies = storageMode === "sites" ? await listRecovery().catch(() => []) : [];
         if (!active) return;
