@@ -30,7 +30,7 @@ test("new drafts use Nanum Myeongjo and supplemental font notice is acknowledged
   await expect(toolbar.getByRole("status")).toHaveCount(0);
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Preview" }).locator(".preview-page")).toHaveCSS("font-family", /Nanum Myeongjo/);
-  await page.getByRole("dialog", { name: "Preview" }).getByRole("button", { name: "Back to editor", exact: true }).click();
+  await page.getByRole("dialog", { name: "Preview" }).getByRole("button", { name: "Back to editing", exact: true }).click();
   await page.getByRole("combobox", { name: "Interface language" }).selectOption("ko");
   await page.evaluate(() => localStorage.removeItem("wonboard:supplemental-font-notice:v1"));
   const koreanToolbar = page.getByRole("toolbar", { name: "글쓰기 도구", exact: true });

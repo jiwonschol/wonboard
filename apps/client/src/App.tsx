@@ -14,6 +14,7 @@ import {
   plainText,
   limits,
   DocumentError,
+  imageMime,
   type Locale,
   type Draft,
 } from "@wonboard/document";
@@ -61,6 +62,30 @@ export default function App({
   const t = translator(locale);
   const writer = useDrafts(locale, storageMode, initialDocumentId);
   const writerState = useRef(writer); writerState.current = writer;
+  // 본문 밖(제목·여백·도구 막대)에 놓은 파일도 브라우저가 열지 않고 글에 넣는다. 본문과 첨부 패널은 스스로 받고
+  // 기본 동작을 막으므로, 여기서는 아무도 받지 않은 끌어놓기만 지금 커서 위치에 본문과 같은 방식으로 넣는다.
+  // Safari 확장 탭에서 파일을 그대로 열려다 Safari가 멈춘 일이 있어(2026-12-02) 기본 동작을 늘 막는다.
+  const dropFiles = useRef<(files: File[]) => void>(() => {});
+  useEffect(() => {
+    const carriesFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes("Files");
+    const over = (event: DragEvent) => {
+      if (!carriesFiles(event)) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+    };
+    const drop = (event: DragEvent) => {
+      if (!carriesFiles(event) || event.defaultPrevented) return;
+      event.preventDefault();
+      const files = Array.from(event.dataTransfer?.files ?? []);
+      if (files.length) dropFiles.current(files);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("drop", drop);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("drop", drop);
+    };
+  }, []);
   const [publication, setPublication] = useState(false);
   const [editor, setEditor] = useState<EditorHandle | null>(null);
   const [fileLibrary, setFileLibrary] = useState<FileLibrary | null>(null);
@@ -83,6 +108,17 @@ export default function App({
     () => window.matchMedia("(min-width: 900px)").matches,
   );
   const [preview, setPreview] = useState(false);
+  const previewTrigger = useRef<HTMLButtonElement>(null);
+  const previewExit = useRef<HTMLButtonElement>(null);
+  // 전체화면 보기는 Esc로도 나온다. 열면 나오기 단추에, 닫으면 들어온 미리보기 단추에 초점을 둔다.
+  useEffect(() => {
+    if (!preview) return;
+    previewExit.current?.focus();
+    const trigger = previewTrigger.current;
+    const leave = (event: KeyboardEvent) => { if (event.key === "Escape") setPreview(false); };
+    window.addEventListener("keydown", leave);
+    return () => { window.removeEventListener("keydown", leave); trigger?.focus(); };
+  }, [preview]);
   const [localBusy, setBusy] = useState(false);
   const busy = localBusy || writer.mutating;
   const [trashDialog, setTrashDialog] = useState<{ action: "move" | "remove" | "empty"; value?: Draft; count: number } | null>(null);
@@ -90,6 +126,8 @@ export default function App({
   const [trashFailures, setTrashFailures] = useState<number | null>(null);
   const importing = useRef(false);
   const [notice, setNotice] = useState("");
+  const [storedFiles, setStoredFiles] = useState<number | null>(null);
+  const [libraryChanges, setLibraryChanges] = useState(0);
   const [backupResult, setBackupResult] = useState<{ kind: "backup" | "restore"; count: number; failed: number; skipped: number } | null>(null);
   const [persistent, setPersistent] = useState<boolean | null>(null);
   const [usage, setUsage] = useState("");
@@ -296,10 +334,18 @@ export default function App({
     }
   }
   async function images(
-    files: File[],
+    incoming: File[],
     position: number,
     instance: EditorHandle,
   ) {
+    // 끌어 놓거나 붙여 넣은 것 중 PNG·JPEG 사진만 글에 넣고, 나머지 파일은 파일 보관함에 올린다.
+    // 형식 표시(File.type)는 비어 있을 수 있어 파일 앞 바이트로 가린다. 사진 검사는 importImages가 한다.
+    const photo = fileLibrary ? await Promise.all(incoming.map(isPhoto)) : null;
+    const files = photo ? incoming.filter((_, index) => photo[index]) : incoming;
+    const others = photo ? incoming.filter((_, index) => !photo[index]) : [];
+    // 보관함에 못 올린 파일이 있으면 사진을 넣은 뒤에도 그 실패를 알린다.
+    const libraryFailure = others.length ? await storeInLibrary(others) : undefined;
+    if (!files.length) return;
     const snapshot = writer.snapshot();
     if (!snapshot || busy || importing.current) return;
     importing.current = true;
@@ -334,7 +380,8 @@ export default function App({
         )
       )
         throw new Error("imageInsertFailed");
-      setNotice("");
+      if (libraryFailure) report(libraryFailure);
+      else setNotice("");
     } catch (e) {
       report(e);
     } finally {
@@ -342,6 +389,34 @@ export default function App({
       setBusy(false);
     }
   }
+  async function isPhoto(file: File) {
+    try {
+      imageMime(new Uint8Array(await file.slice(0, 8).arrayBuffer()));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  async function storeInLibrary(files: File[]): Promise<unknown> {
+    if (!fileLibrary || busy || importing.current) return undefined;
+    importing.current = true;
+    setBusy(true);
+    let stored = 0;
+    let failure: unknown;
+    try {
+      for (const file of files) {
+        try { await fileLibrary.upload(file); stored++; } catch (e) { failure ??= e; report(e); }
+      }
+    } finally {
+      importing.current = false;
+      setBusy(false);
+    }
+    if (stored) { setStoredFiles(stored); setLibraryChanges((value) => value + 1); }
+    return failure;
+  }
+  dropFiles.current = (files) => {
+    if (editor && !writer.readOnly && !writer.recovery.length) void images(files, editor.state.selection.from, editor);
+  };
   async function storageInfo() {
     if (storageMode === "desktop") return;
     try {
@@ -527,6 +602,7 @@ export default function App({
             {t("save")}
           </button>
           <button
+            ref={previewTrigger}
             className="icon-button"
             aria-label={t("preview")}
             disabled={writer.readOnly}
@@ -594,6 +670,11 @@ export default function App({
           <button disabled={busy} onClick={() => void writer.discardCopy(copy)}>{t("discardEdits")}</button>
         </div>;
       })}
+      {storedFiles !== null && <div className="notice" role="status">
+        <span>{t("filesStoredInLibrary", { count: storedFiles })}{" "}
+          <button className="notice-action" disabled={busy} onClick={() => { setStoredFiles(null); openFiles(false); }}>{t("openFileLibrary")}</button></span>
+        <button aria-label={t("close")} onClick={() => setStoredFiles(null)}><Icon name="close" /></button>
+      </div>}
       {trashUndo && <div className="notice" role="status">{t("trashMoved")}
         <button disabled={busy} onClick={async () => { if (await writer.restoreFromTrash(trashUndo)) setTrashUndo(null); }}>{t("trashUndo")}</button>
         <button aria-label={t("close")} onClick={() => setTrashUndo(null)}><Icon name="close" /></button></div>}
@@ -603,7 +684,7 @@ export default function App({
           <WritingLibrary
             onFiles={fileLibrary ? () => openFiles(false) : undefined}
             trashFilter={trashFilter} onTrashFilter={setTrashFilter}
-            fileTrash={fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={false} embeddedTrash
+            fileTrash={fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={false} changes={libraryChanges} embeddedTrash
               onInsert={insertLibraryFiles} onClose={() => setTrashFilter(null)} /> : undefined}
             clockNow={writer.clockNow}
             storageMode={storageMode}
@@ -726,6 +807,8 @@ export default function App({
       </footer>
       {options ? (
         <div className="options-menu" role="dialog" aria-label={t("options")}>
+          {/* 좁은 창에서는 「내 글」 목록이 접혀 그 안의 파일 보관함 단추가 안 보이므로 여기에도 둔다. */}
+          {fileLibrary && <button disabled={busy} onClick={() => { setOptions(false); openFiles(false); }}>{t("fileLibrary")}</button>}
           <button disabled={busy || !canTrash} onClick={() => void requestTrash("move", draft)}>{t("moveToTrash")}</button>
           <button disabled={busy} onClick={() => restoreInput.current?.click()}>
             {t("restore")}
@@ -778,7 +861,7 @@ export default function App({
       {trashDialog && <TrashDialog locale={locale} action={trashDialog.action} count={trashDialog.count} working={busy}
         message={writer.error ? t(Object.hasOwn(en, writer.error) ? writer.error as MessageKey : "storageFailed") : ""}
         onConfirm={() => executeTrash(trashDialog.action, trashDialog.value)} onClose={() => setTrashDialog(null)} />}
-      {filePanel && fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={filePanel === "pick"} onTrash={() => { closeFiles(); setLibrary(true); setTrashFilter("files"); }} onInsert={insertLibraryFiles} onClose={closeFiles}
+      {filePanel && fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={filePanel === "pick"} changes={libraryChanges} onTrash={() => { closeFiles(); setLibrary(true); setTrashFilter("files"); }} onInsert={insertLibraryFiles} onClose={closeFiles}
         canUpdateWriting={!writer.readOnly && writer.recovery.length === 0}
         beforeWritingUpdate={async id => {
           if (writerState.current.recovery.length || writerState.current.readOnly) return false;
@@ -795,7 +878,6 @@ export default function App({
           aria-label={t("preview")}
         >
           <header>
-            <button onClick={() => setPreview(false)}>{t("back")}</button>
             <span>
               {t("characters", {
                 count: characterCount(
@@ -804,6 +886,8 @@ export default function App({
                 ),
               })}
             </span>
+            {/* 들어온 미리보기 단추와 같은 오른쪽 위에 둔다. */}
+            <button ref={previewExit} aria-keyshortcuts="Escape" title="Esc" onClick={() => setPreview(false)}>{t("backToEditing")}</button>
           </header>
           <DocumentPreview document={draft.document} mediaUrls={urls} />
         </div>

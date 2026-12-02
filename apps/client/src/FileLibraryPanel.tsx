@@ -4,8 +4,10 @@ import { exportLibraryBackup, restoreLibraryBackup, type Locale, type LibraryBac
 import { download } from "./pcSave";
 import { fileExpired, type FileLibrary, type LibraryFile, type FileShare, type DistributedPhoto, type SharedWriting, type StorageUsage } from "./fileLibrary";
 
-export function FileLibraryPanel({ library, locale, picking, onInsert, onClose, beforeWritingUpdate, embeddedTrash = false, onTrash, canUpdateWriting = true }: {
+export function FileLibraryPanel({ library, locale, picking, onInsert, onClose, beforeWritingUpdate, embeddedTrash = false, onTrash, canUpdateWriting = true, changes = 0 }: {
   library: FileLibrary; locale: Locale; picking: boolean;
+  // 창 밖(편집 화면)에서 보관함에 파일을 올릴 때마다 늘어난다. 바뀌면 열린 목록을 새로 고친다.
+  changes?: number;
   onInsert(ids: string[], files: LibraryFile[]): Promise<void>; onClose(): void;
   canUpdateWriting?: boolean; embeddedTrash?: boolean; onTrash?(): void;
   beforeWritingUpdate?(documentId: string): Promise<boolean>;
@@ -37,6 +39,9 @@ export function FileLibraryPanel({ library, locale, picking, onInsert, onClose, 
     if (error || clockError) errorNotice.current?.scrollIntoView({ block: "center" });
   }, [error, clockError]);
   const report = (error: unknown) => setError(error instanceof Error && Object.hasOwn(en, error.message) ? error.message : "storageFailed");
+  useEffect(() => {
+    if (changes) void refresh().catch(report);
+  }, [changes]);
   useEffect(() => {
     let active = true;
     let retry: ReturnType<typeof setTimeout> | undefined;

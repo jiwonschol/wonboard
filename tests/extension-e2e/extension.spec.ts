@@ -183,3 +183,28 @@ test("side panel width offers a wide tab and keeps the format bar and photo widt
   await expect(blank.getByRole("textbox", { name: "Add title" })).toHaveValue("", { timeout: 20000 });
   await expect(blank.getByRole("textbox", { name: "Document body", exact: true })).toHaveText("");
 });
+
+test("a dropped photo goes into the post and another file into the file library, without replacing the extension page", async ({ extension: { context, id } }) => {
+  const page = await context.newPage();
+  await page.goto(`chrome-extension://${id}/index.html`);
+  await page.getByRole("textbox", { name: "Add title" }).fill("끌어 놓은 사진");
+  const prevented = await page.evaluate(async () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 40, height: 30 });
+    canvas.getContext("2d")!.fillRect(0, 0, 40, 30);
+    const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
+    const data = new DataTransfer();
+    data.items.add(new File([blob], "dropped.png", { type: "image/png" }));
+    data.items.add(new File(["메모 내용"], "memo.txt", { type: "text/plain" }));
+    const title = document.querySelector<HTMLElement>("[aria-label='Add title']")!;
+    const drop = new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true });
+    title.dispatchEvent(new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true }));
+    title.dispatchEvent(drop);
+    return drop.defaultPrevented;
+  });
+  expect(prevented).toBe(true);
+  await expect(page).toHaveURL(`chrome-extension://${id}/index.html`);
+  await expect(page.getByRole("textbox", { name: "Document body", exact: true }).locator("img")).toHaveCount(1);
+  await expect(page.getByRole("status").filter({ hasText: "Files added to the file library: 1." })).toBeVisible();
+  await page.getByRole("button", { name: "Open file library", exact: true }).click();
+  await expect(page.getByRole("dialog").getByText("memo.txt")).toBeVisible();
+});

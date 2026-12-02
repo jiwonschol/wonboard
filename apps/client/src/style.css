@@ -504,6 +504,14 @@ button:not(.icon-button):hover:enabled {
   background: none;
   border: 0;
 }
+.notice .notice-action {
+  padding: 0 2px;
+  color: var(--wb-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 .unsupported {
   padding: 32px;
   flex: 1;
