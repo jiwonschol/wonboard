@@ -4,16 +4,36 @@
 
 Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 커뮤니티로 옮기기 위한 오픈소스 글쓰기 작업 공간입니다. 한국어와 영어를 함께 쓰는 사람, 사진이 많은 공략·사용기·여행기처럼 오래 남길 글을 쓰는 사람을 위해 만들고 있습니다.
 
-> **베타입니다 (0.1.0-beta.4).** 안내를 따라 자신의 ChatGPT 사이트에 직접 설치할 수 있는 사람을 위한 공개 베타 버전입니다. 정식 버전은 1.0.0이고, 간편 설치는 정식 버전에서 다룹니다. 아래 [베타에서 되는 것과 안 되는 것](#베타에서-되는-것과-안-되는-것)을 먼저 읽어 주세요.
+> **베타입니다 (0.2.0-beta.1).** 원보드는 크롬·웨일·Safari 브라우저 확장으로 씁니다. 세 스토어에 등록하는 중이고, 등록되기 전에는 아래 링크 자리에 「심사 중」이라고 적혀 있습니다. 정식 버전은 1.0.0입니다. 아래 [베타에서 되는 것과 안 되는 것](#베타에서-되는-것과-안-되는-것)을 먼저 읽어 주세요.
+
+## 설치하기
+
+**원보드는 무료이고 가입이 없습니다.** 쓰는 브라우저의 스토어에서 확장을 설치하면 바로 씁니다. 글과 사진은 그 브라우저 안에만 저장되고, 원보드는 아무것도 올리지 않습니다.
+
+| 브라우저 | 설치 | 여는 곳 |
+| --- | --- | --- |
+| 크롬 | 크롬 웹스토어 (심사 중) | 도구 막대의 원보드 단추를 누르면 보고 있는 페이지 옆 사이드 패널에 열립니다. 「넓게 열기」로 같은 글을 탭에서 엽니다. |
+| 웨일 | 웨일 스토어 (심사 중) | 웨일 사이드바의 원보드 단추로 엽니다. 「넓게 열기」로 같은 글을 탭에서 엽니다. |
+| Safari (Mac) | App Store (심사 중) | 앱을 설치하고 Safari 설정의 「확장 프로그램」에서 원보드를 켜면, 도구 막대 단추가 새 탭에 원보드를 엽니다. |
+
+- **확장을 지우면 그 안의 글도 지워집니다.** 중요한 글은 「PC 저장」의 백업(.zip)으로 따로 받아 두세요. 백업은 「백업 가져오기」로 다시 엽니다.
+- **브라우저 사이에는 자동 동기화가 없습니다.** 크롬에서 쓴 글을 Safari로 옮길 때도 ZIP 백업을 씁니다.
+- **Safari판은 PDF를 바로 내려받지 못합니다.** 「PC 저장」이 인쇄 창을 안내하고, 인쇄 창에서 「PDF로 저장」을 고릅니다. 워드·텍스트·마크다운·ZIP은 다른 브라우저와 같습니다.
+- iPhone·iPad의 Safari 확장은 TestFlight 베타에서 확인한 뒤에 엽니다. 아직 실기기에서 확인한 적이 없습니다.
+- 확장이 쓰는 권한은 저장 한도를 없애는 `unlimitedStorage`와 크롬의 사이드 패널(`sidePanel`)뿐입니다. 웹 페이지를 읽거나 바꾸는 권한은 없습니다.
+
+그 밖의 판
+- **[데스크톱판](#데스크톱판)**: Mac에서 직접 빌드해 쓰는 보조용입니다. 설치 파일은 배포하지 않습니다.
+- **[Sites판](#sites판-실험판)**: 자기 ChatGPT 사이트에 설치하는 실험판입니다. 새로 쓰기 시작한다면 브라우저 확장을 쓰세요.
 
 ## 베타에서 되는 것과 안 되는 것
 
-- **무료입니다.** 원보드는 전면 무료이고 앞으로도 유료로 바꾸지 않습니다. 가입도 없습니다. ChatGPT 요금은 OpenAI에 내는 것이며 원보드와 관계가 없습니다.
-- **ChatGPT 유료 요금제가 있어야 씁니다.** 원보드는 ChatGPT 사이트(Sites)에 설치하는데, Sites는 유료 요금제에서만 쓸 수 있습니다. 무료 요금제(Free·Go)에서는 베타 동안 원보드를 쓸 방법이 없습니다.
-- **데스크톱판은 구독자의 보조용입니다.** ChatGPT를 구독하는 사람이 데스크톱 앱이 필요할 때 쓰는 용도이고, 베타 동안에는 설치 파일을 배포하지 않아 직접 빌드해야 합니다. Mac App Store에는 올리지 않습니다.
-- **Windows는 베타에서 뺍니다.** 실제 Windows 기기에서 확인한 적이 없습니다.
-- **글을 옮기는 길은 ZIP 백업입니다.** 데스크톱판과 Sites판 사이에는 자동 동기화가 없습니다. 한쪽에서 「PC 저장」의 백업(.zip)을 받아 다른 쪽의 「백업 가져오기」로 엽니다.
-- **다른 계정에서의 설치는 아직 확인되지 않았습니다.** 지금까지 실제 설치는 만든 사람의 계정에서 한 번 한 것이 전부입니다.
+- **무료입니다.** 원보드는 전면 무료이고 앞으로도 유료로 바꾸지 않습니다. 가입도, 광고도, 분석 도구도 없습니다.
+- **글은 내 브라우저 안에만 있습니다.** 확장판은 서버가 없고 글과 사진을 어디에도 올리지 않습니다. 그래서 「공유하기」의 공유 링크도 없습니다. 게시판에 올릴 때는 「PC 저장」을 쓰거나 글과 사진을 복사해 붙여 넣습니다.
+- **데스크톱판은 직접 빌드하는 보조용입니다.** 베타 동안에는 설치 파일을 배포하지 않습니다. 데스크톱판(Electron)은 Mac App Store에 올리지 않습니다. Safari 확장은 App Store로 배포합니다.
+- **Windows 데스크톱판은 베타에서 뺍니다.** 실제 Windows 기기에서 확인한 적이 없습니다. Windows에서는 크롬이나 웨일 확장을 쓰세요.
+- **글을 옮기는 길은 ZIP 백업입니다.** 브라우저 확장, 데스크톱판, Sites판 사이에는 자동 동기화가 없습니다. 한쪽에서 「PC 저장」의 백업(.zip)을 받아 다른 쪽의 「백업 가져오기」로 엽니다.
+- **Sites판은 실험판입니다.** 0.1.0-beta 동안 기본 설치 경로였지만, 2027년 2월부터 ChatGPT Sites 호스팅에 요금이 붙고 다른 사람의 계정에서 설치해 본 적이 없어 실험판으로 돌렸습니다. 코드와 설치 안내는 그대로 둡니다.
 - 글과 사진이 어디에 저장되고 무엇이 밖으로 나가는지는 [개인정보·저장 안내](https://jiwonschol.github.io/wonboard/privacy.html)에, 문의와 문제 제기는 [GitHub Issues](https://github.com/jiwonschol/wonboard/issues)에 있습니다. 두 곳 모두 앱의 「더 보기」에서 열 수 있습니다.
 
 ## 왜 원보드인가
@@ -22,9 +42,11 @@ Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 
 
 원보드는 그 반복 작업을 줄이려 합니다. 익숙한 커뮤니티와 독자는 그대로 두고, 글을 쓰는 공간을 더 편하게 만드는 것이 목적입니다. 새 커뮤니티로 이주하거나 개인 블로그를 운영할 필요 없이 자신의 글과 사진을 관리하면서 원하는 곳에 게시할 수 있는 도구를 지향합니다.
 
-## 설치하기
+## Sites판 (실험판)
 
-원보드는 자신의 ChatGPT 사이트(Sites)에 설치해 글과 사진을 보관합니다. **원보드는 무료이고 가입이 없습니다.** 로그인은 ChatGPT 로그인 하나입니다.
+> **실험판입니다.** Sites판은 자기 ChatGPT 사이트(Sites)에 설치하는 판입니다. 새로 쓰기 시작한다면 위의 [브라우저 확장](#설치하기)을 쓰세요. Sites판에만 있는 것은 「공유하기」(게시용 사진 주소와 HTML 준비)이고, 그 대신 ChatGPT 유료 요금제가 필요하고 공개 사진이 내 Sites 사용량을 씁니다.
+
+Sites판은 자신의 ChatGPT 사이트에 설치해 글과 사진을 보관합니다. 로그인은 ChatGPT 로그인 하나입니다.
 
 1. [설치 마법사](https://jiwonschol.github.io/wonboard/install.html)를 엽니다. 단계마다 할 일과 확인할 화면을 보여 주고, 3단계에서 설치 문장을 복사합니다. 마법사 없이 하려면 [설치 문장](docs/install/install-prompt.txt)을 통째로 복사합니다.
 2. ChatGPT 화면 위쪽에서 **Work**를 고르고(처음 열면 Chat이 골라져 있고, Chat에는 Sites가 없습니다) 입력창에 설치 문장을 붙여넣어 보냅니다. 그러면 ChatGPT가 설치 문장에 적힌 버전(태그)의 코드를 가져와 내 사이트에 배포합니다. 같은 설치 문장으로 설치한 사람은 같은 버전을 받습니다.
@@ -33,9 +55,10 @@ Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 
 
 이미 설치한 사이트를 새 버전으로 바꾸려면 [새 버전으로 올리기](docs/install/README.md#새-버전으로-올리기)를 따르세요. 올리기 전에 「PC 저장」에서 「모든 글 백업」을 받고, 그 메뉴가 없는 버전에서는 글마다 ZIP 백업을 받습니다. 새 사이트를 만들지 않고 지금 사이트에 배포합니다. 이 절차는 아직 실제 사이트에서 해 본 적이 없습니다.
 
-**ChatGPT Plus·Pro·Business·Enterprise·Edu 유료 요금제가 필요합니다. Free·Go에서는 Sites를 사용할 수 없습니다.** 무료 요금제에서는 베타 동안 원보드를 쓸 방법이 없습니다. [데스크톱판](#데스크톱판)은 구독자의 보조용이고 베타 동안 설치 파일을 배포하지 않습니다. 제공 여부와 한도는 [공식 앱 문서](https://learn.chatgpt.com/docs/sites?surface=app)를 확인하세요. 출시 시점 EEA·스위스·영국에서는 Sites 사용이나 공개 게시에 제한이 있었고, 제한 범위는 요금제에 따라 다를 수 있습니다. [공식 도움말](https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites)의 지역 안내를 확인하세요.
+**ChatGPT Plus·Pro·Business·Enterprise·Edu 유료 요금제가 필요합니다. Free·Go에서는 Sites를 사용할 수 없습니다.** 무료 요금제에서는 브라우저 확장을 쓰세요. 제공 여부와 한도는 [공식 앱 문서](https://learn.chatgpt.com/docs/sites?surface=app)를 확인하세요. 출시 시점 EEA·스위스·영국에서는 Sites 사용이나 공개 게시에 제한이 있었고, 제한 범위는 요금제에 따라 다를 수 있습니다. [공식 도움말](https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites)의 지역 안내를 확인하세요.
 
-**다른 사람의 계정에서는 아직 확인되지 않음.** 2026-10-18에 만든 사람의 Plus 계정으로 ChatGPT 웹의 Work 화면에서 끝까지 설치해 보았습니다. 다른 사람의 계정과 데스크톱 앱에서의 설치는 베타 참가자의 첫 설치로 확인합니다.
+**다른 사람의 계정에서는 아직 확인되지 않음.** 2026-10-18에 만든 사람의 Plus 계정으로 ChatGPT 웹의 Work 화면에서 끝까지 설치해 보았습니다. 다른 사람의 계정과 데스크톱 앱에서의 설치는 확인한 적이 없습니다.
+
 
 ### 내 글과 공개 사진
 
@@ -81,12 +104,13 @@ Sites 기능은 다음 문서를 정본으로 참조합니다. 원보드의 저�
 
 ## 데스크톱판
 
-데스크톱판은 ChatGPT를 구독하는 사용자가 데스크톱 앱이 필요할 때 쓰는 보조용입니다. 로그인 없이 글과 사진을 이 컴퓨터에만 저장하고, 공유 기능은 없습니다.
+데스크톱판은 브라우저 밖의 앱이 필요할 때 직접 빌드해 쓰는 보조용입니다. 로그인 없이 글과 사진을 이 컴퓨터에만 저장하고, 공유 기능은 없습니다.
 
 - 베타 동안 설치 파일을 배포하지 않습니다. 서명한 설치 파일은 정식 버전 때 다시 정합니다. 쓰려면 [데스크톱 문서](docs/desktop.md)를 따라 직접 빌드합니다.
 - 확인된 것은 2026-09-09에 Apple Silicon Mac에서 수동으로 한 번 한 작성·저장·재실행 복원이 전부입니다. Intel Mac과 실제 키보드의 한글 조합 입력은 확인된 적이 없습니다.
 - Windows는 실기기에서 확인한 적이 없어 베타에서 뺍니다.
-- Sites판과 글을 주고받으려면 「PC 저장」의 백업(.zip)과 「백업 가져오기」를 씁니다. 자동 동기화는 정식 버전 이후의 일입니다.
+- 브라우저 확장이나 Sites판과 글을 주고받으려면 「PC 저장」의 백업(.zip)과 「백업 가져오기」를 씁니다. 자동 동기화는 넣지 않습니다.
+- 데스크톱판(Electron)은 Mac App Store에 올리지 않습니다. App Store에 올리는 것은 Safari 확장입니다.
 
 ## 우리가 만들고 싶은 경험
 
@@ -101,27 +125,34 @@ Sites 기능은 다음 문서를 정본으로 참조합니다. 원보드의 저�
 
 글을 쓰는 주체는 사람입니다. AI가 없어도 기본적인 작성 경험이 성립해야 하며, 문장 재작성이나 외부 AI API 키 입력을 필수로 요구하지 않습니다.
 
-Sites판, 데스크톱판, 개발자용 로컬 웹은 편집기·문서 형식·렌더링·번역을 공유하는 monorepo로 개발합니다. Wonboard Core는 저장과 공개를 이어 주며, 장기적으로 쉽게 수정할 수 있는 게시판 기반을 지향합니다. 에이전트가 설치와 수정을 돕기 좋은 구조와 MCP 지원도 방향에 포함되지만 아직 완성된 기능은 아닙니다.
+브라우저 확장, 데스크톱판, Sites판, 개발자용 로컬 웹은 편집기·문서 형식·렌더링·번역을 공유하는 monorepo로 개발합니다. Wonboard Core는 저장과 공개를 이어 주며, 장기적으로 쉽게 수정할 수 있는 게시판 기반을 지향합니다. 에이전트가 설치와 수정을 돕기 좋은 구조와 MCP 지원도 방향에 포함되지만 아직 완성된 기능은 아닙니다.
 
 ## 개발 상태
 
-- **버전:** 0.1.0-beta.4. 화면 위쪽 막대와 「더 보기」에 베타 표시와 버전 번호가 나옵니다.
+- **버전:** 0.2.0-beta.1. 화면 위쪽 막대와 「더 보기」에 베타 표시와 버전 번호가 나옵니다.
 - **편집기(세 판 공통):** 글 목록, 서식, 글상자·표, 사진 삽입·크기 조절, 영상 링크, 미리보기, 휴지통, 파일 보관함, 「PC 저장」(PDF·워드·텍스트·마크다운·ZIP 백업)과 「백업 가져오기」를 구현했습니다.
-- **Sites판:** 개인 문서 저장, 비공개 원본과 공개 게시 이미지 분리, 「공유하기」(사진 공개와 HTML 준비)를 구현했습니다. 실제 설치와 동작은 만든 사람의 계정에서만 확인했고, 다른 계정과 운영 안정성 검증은 남아 있습니다.
+- **브라우저 확장(크롬·웨일·Safari):** 같은 편집기를 확장 페이지로 띄우고, 글과 사진을 브라우저 안(IndexedDB)에 저장합니다. 크롬은 자동 시험으로, 웨일은 압축 해제한 확장으로 작성·사진·재시작 복원을 확인했습니다. Mac Safari와 iPad 시뮬레이터의 확인 결과는 [확장 계획서](docs/planning/browser-extension-plan-2026-11-30.md) §8에 있습니다. 스토어 제출 순서는 [스토어 제출 안내](docs/install/store-submission.md)에 있습니다.
+- **Sites판(실험판):** 개인 문서 저장, 비공개 원본과 공개 게시 이미지 분리, 「공유하기」(사진 공개와 HTML 준비)를 구현했습니다. 실제 설치와 동작은 만든 사람의 계정에서만 확인했고, 다른 계정과 운영 안정성 검증은 남아 있습니다.
 - **데스크톱판:** 공유 편집기와 이 컴퓨터 저장을 구현했습니다. 확인 범위와 빠진 것은 [데스크톱판](#데스크톱판)에 적었습니다.
 - **한영 통합 검사:** 자체 검사기가 한국어 철자·띄어쓰기와 영어 철자·일부 문법 수정안을 제공합니다. [정확도 재점검](https://github.com/jiwonschol/wonboard/issues/6)이 진행 중이며 문맥 전체를 판단하지는 못합니다.
-- **설치:** 설치 문장과 단계별 안내, 소개 페이지를 마련했습니다. 다른 계정에서의 설치는 아직 확인되지 않았습니다.
+- **설치:** 확장은 세 스토어에 등록하는 중입니다. Sites판의 설치 문장과 단계별 안내는 실험판으로 남겨 두었고, 다른 계정에서의 설치는 확인되지 않았습니다.
 - **향후 작업:** 게시판 프리셋, MCP, 저장·게시의 운영 안정성 검증이 남아 있습니다.
 
-로컬 웹·데스크톱판·Sites판의 글은 자동으로 맞춰지지 않습니다. 판 사이로 글을 옮길 때는 ZIP 백업과 「백업 가져오기」를 쓰고, 중요한 글은 별도로 백업해 주세요.
+브라우저 확장·데스크톱판·Sites판·로컬 웹의 글은 자동으로 맞춰지지 않습니다. 판 사이로 글을 옮길 때는 ZIP 백업과 「백업 가져오기」를 쓰고, 중요한 글은 별도로 백업해 주세요.
 
 ## English
 
 Wonboard is an open-source workspace for people who write thoughtful, image-rich posts and publish them to their communities. Write in a familiar editor, keep drafts together, and reduce repeated formatting and attachment work across forums.
 
-Wonboard is in beta (0.1.0-beta.4). It is free and will stay free, and it has no sign-up of its own. You install it on your own ChatGPT site (Sites), which requires a paid ChatGPT plan; during the beta there is no way to use Wonboard on a free plan. Wonboard restricts drafts and originals to the owner; invited workspace editors can read the live database. Images you confirm in Share receive public URLs for the HTML you paste into a community. **Each time a reader opens one of those photos, it uses your ChatGPT plan's Sites allowance.** Sites hosting is free until January 31, 2027; from February 1, 2027, usage above the monthly allowance is charged. Plus includes 125 credits a month (Pro 375, Business 125 per seat), shared by all your sites. A Wonboard site uses 25 of them for storage, and every photo load is one request (15 credits per 100,000 requests), so on Plus a post with 10 photos can be opened about 66,000 times. OpenAI hasn't said what happens when you go over, so turn off credit auto-reload in ChatGPT's Settings > Usage, or set a monthly maximum ([Sites usage and cost](https://learn.chatgpt.com/docs/sites/usage-and-cost), checked December 2, 2026). Installation starts from the [introduction page](https://jiwonschol.github.io/wonboard/) and a Korean [step-by-step guide](docs/install/README.md). The first account to sign in on a newly installed site becomes its owner, so sign in yourself before widening access to the site. Installation has not yet been verified on an account other than the maintainer's.
+Wonboard is in beta (0.2.0-beta.1). It is free and will stay free, with no sign-up, no ads and no analytics. Wonboard runs as a browser extension for Chrome, Whale and Safari (Mac); the store listings are under review, so the links below say "under review" until they are published. In Chrome it opens in the side panel next to the page you are reading, in Whale it opens in the Whale sidebar, and in Safari the toolbar button opens it in a new tab. Documents and photos are stored only in that browser's extension storage and nothing is uploaded, so the extension has no share links: use Save to PC, or copy the text and photos into the board. **Removing the extension also deletes its writing,** so keep a ZIP backup from Save to PC. The Safari edition cannot download a PDF directly and suggests saving a PDF from the print window instead. Safari on iPhone and iPad will open after it has been checked in TestFlight. The extension asks only for `unlimitedStorage` and, in Chrome, `sidePanel`; it cannot read or change web pages.
 
-The desktop edition is a companion for ChatGPT subscribers who need a desktop app. It stores writing on the computer without sign-in and has no sharing. No installer is distributed during the beta, so you [build it yourself](docs/desktop.md); it has been checked by hand once on an Apple Silicon Mac, and Windows is excluded from the beta because it has never been checked on a real device. Documents move between the desktop edition and the Sites edition through ZIP backup and restore; there is no automatic synchronization. Where data is stored and what leaves is described in the [privacy and storage guide](https://jiwonschol.github.io/wonboard/privacy.html#english). Permanent hosting and identical rendering across all communities are not guaranteed.
+- Chrome: Chrome Web Store (under review)
+- Whale: Whale Store (under review)
+- Safari (Mac): App Store (under review)
+
+The Sites edition, which you install on your own ChatGPT site, is now experimental. It was the main installation path during 0.1.0-beta, but ChatGPT Sites hosting is charged from February 1, 2027 and installation has never been verified on another person's account. Its code and the Korean [step-by-step guide](docs/install/README.md) remain for people who need Share, which prepares public photo URLs and HTML; Share requires a paid ChatGPT plan, and every time a reader opens a shared photo it uses your plan's Sites allowance ([Sites usage and cost](https://learn.chatgpt.com/docs/sites/usage-and-cost), checked December 2, 2026). If you start writing now, use the browser extension.
+
+The desktop edition is a companion for people who need an app outside the browser. It stores writing on the computer without sign-in and has no sharing. No installer is distributed during the beta, so you [build it yourself](docs/desktop.md); it has been checked by hand once on an Apple Silicon Mac, and Windows is excluded from the beta because it has never been checked on a real device. The desktop edition (Electron) is not published to the Mac App Store; the Safari extension is distributed through the App Store. Documents move between the browser extension, the desktop edition and the Sites edition through ZIP backup and restore; there is no automatic synchronization. Where data is stored and what leaves is described in the [privacy and storage guide](https://jiwonschol.github.io/wonboard/privacy.html#english). Permanent hosting and identical rendering across all communities are not guaranteed.
 
 ## 개발자용 로컬 실행 / Developer preview
 
@@ -146,11 +177,12 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm build:desktop
+pnpm build:extension   # dist-extension/{chrome,whale,safari}, ZIPs and the store kit
 pnpm exec playwright install
 pnpm test:e2e
 ```
 
-Personal ChatGPT Sites is the current direction for hosted writing and images. General installation, quotas, durability, and operating responsibilities still need validation. The earlier [storage decision record](docs/planning/storage-decision.md) preserves historical alternatives, not the current installation experience.
+The browser extension is the main edition; the experimental Sites edition remains for hosted sharing. Store submission steps are in the Korean [store submission guide](docs/install/store-submission.md). The earlier [storage decision record](docs/planning/storage-decision.md) preserves historical alternatives, not the current installation experience.
 
 ## 소식과 문제 제기
 

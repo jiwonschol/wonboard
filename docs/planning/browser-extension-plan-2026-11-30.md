@@ -241,6 +241,23 @@ Google Chrome, Whale, Safari, Xcode가 설치돼 있다. Xcode에는 `safari-web
 - `test:extension`: 5건 통과(한글 PDF 내려받기, 넓게 열기가 보던 글을 그대로 여는 것 포함).
 - 「넓게 열기」는 지금 글을 저장한 뒤 `index.html?document=<id>`로 열어 같은 글을 보여 준다(Codex 리뷰 반영).
 
+### C·D·E (2026-12-02, 브랜치 `claude/extension-store-kit-5ae3cb`, main `644b7fa`에서 시작)
+
+계획서의 브랜치 이름은 `claude/extension-store-kit`이지만 이 작업 폴더의 브랜치 `claude/extension-store-kit-5ae3cb`를 그대로 썼다.
+
+- 게이트 C① 꾸러미: `build:extension`이 `apps/extension/store/`(커밋된 원본)를 `dist-extension/store/`로 모으고 아이콘(128·1024)과 ZIP 세 개를 넣는다. 파일 목록과 쓰는 곳은 `docs/install/store-submission.md` 0절에 있다. 노드 단위 시험이 스크린샷 4장이 1280×800인지, 설명문 파일이 있는지, 매니페스트 요약이 132자 이하인지 본다. 아이콘 `icon-128.png`는 128×128이다.
+- 스크린샷 4장(ko·en × 편집 화면·맞춤법)은 `scripts/capture-store-screenshots.mjs`가 크로미움에 실은 실제 확장에서 찍었다. 글 속 사진은 캔버스로 그린 단순한 바닷가 그림이다(생성 이미지가 아니다). 맞춤법 화면은 ko "걸을수 → 걸을 수", en "beatiful → beautiful" 제안을 보여 준다.
+- 설명문에는 확인한 기능만 썼다. 게시판 바로 올리기는 쓰지 않았다. 웨일 스토어 개발자 문서는 이 환경에서 열리지 않아(WebFetch·Chrome 모두 거부) 웨일 화면 이름은 확인하지 못했고, 안내문에 그렇게 적었다.
+- 게이트 D① 포장 경고: 처음에 세 가지가 나왔다. ① 한글 앱 이름이 번들 ID에서 `-------`로 바뀜 ② 항상 떠 있는 배경 페이지는 iOS에서 지원되지 않음 ③ `persistent` 키를 모름. Safari 매니페스트의 배경을 `{ scripts: [...] }`에서 `{ service_worker: "background.js" }`로 바꾸고(앱 동작은 그대로, 배경 스크립트는 단추를 누르면 탭을 여는 일만 한다) 앱 이름을 `Wonboard`, 번들 ID를 `io.github.jiwonschol.Wonboard`로 주니 0건이 됐다.
+- 게이트 D② Mac Safari: Apple Development 인증서로 서명한 Mac 앱을 빌드해 실행했고 확장이 `io.github.jiwonschol.Wonboard.Extension`으로 시스템에 등록됐다(`pluginkit`). 서명한 빌드는 「서명되지 않은 확장 허용」(비밀번호 필요)이 필요 없다. Safari 안의 글쓰기·재시작 확인은 화면 조작 도구가 Safari를 누를 수 없어 하지 못했다. 지원이 할 순서는 `store-submission.md` 3-1이다.
+- 게이트 D③ iPad 시뮬레이터(iPad Pro 11-inch M5, iOS 26.3): **통과.** iOS 앱을 설치하고 설정 → 앱 → Safari → 확장 프로그램에서 원보드를 켜고, Safari 주소창의 확장 단추 → 원보드로 새 탭에 편집기(베타 0.2.0-beta.1)를 열었다. 화면 키보드로 한글 제목 "가나"와 본문 "다라"를 쓰고(조합 정상), 사진 보관함에서 사진 한 장을 넣어 「브라우저에 저장됨」을 확인했다. Safari를 종료하고 다시 열자 같은 탭에 제목·본문·사진이 그대로 복원됐다. 다시 열 때 잠깐 글꼴이 늦게 그려져 글자가 네모로 보였다가 몇 초 안에 정상이 됐다. 키보드가 떠 있는 동안 사진 단추를 누르면 사진 선택 메뉴가 뜨지 않았고, 키보드를 내린 뒤 누르면 떴다(시뮬레이터에서만 그런지 모른다).
+- **TestFlight에서 확인 필요:** 실기기 한글 키보드 입력, 사진이 많은 글의 저장 한도와 며칠 뒤 남아 있는지, 키보드가 떠 있을 때 사진 단추.
+- 게이트 E: README와 소개 페이지는 크롬·웨일·Safari 확장을 기본으로 안내하고, Sites판은 「실험판」 절로 옮겼다(설치 문장과 코드는 그대로). 마법사(`site/install.html`)와 `docs/install/README.md`에 실험판 표시를 달았다. Mac App Store 문장은 "데스크톱판(Electron)은 올리지 않고 Safari 확장은 App Store로 배포"로 고쳤다. `site/privacy.html`에 확장판 절(`#extension`, `#extension-en`)을 넣었다.
+- 버전: 0.2.0-beta.1(`build:site --write-tag`로 작업공간 package.json들과 `install-prompt.txt`를 맞췄다). 0.1.0-beta.4는 남아 있지 않다. 설치 문장이 이제 `v0.2.0-beta.1` 태그를 가리키므로, 머지 뒤 그 태그를 만들어야 Pages 배포가 통과한다(이전 버전 올리기와 같다).
+- `test`: vitest 286건, 노드 723건(새 꾸러미 시험 1건) 통과. `typecheck` 통과.
+- `test:extension`: 5건 통과.
+- `test:e2e`(5173을 다른 작업 폴더가 쓰고 있어 커밋하지 않은 임시 설정으로 5174에서 실행, 로그인 시험의 Origin도 그 실행 동안만 5174로 바꿨다): 633건 통과, 16건 실패, 2건 건너뜀. 실패 16건은 기준선과 같은 `history.spec.ts`의 같은 16건이다. 통과 개수가 기준선 633건과 같다.
+
 ---
 
 ## 부록: 실행 프롬프트

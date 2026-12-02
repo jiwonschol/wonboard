@@ -2,7 +2,7 @@
 // each. The editor page is built once; each folder adds its own manifest.json.
 import { build } from "vite";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, linkSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { extensionManifest, targets } from "../apps/extension/manifests.mjs";
 
 const out = "dist-extension";
@@ -38,3 +38,12 @@ for (const target of targets) {
   console.log(`${dir}  ${out}/${zip}  ${(statSync(`${out}/${zip}`).size / 1024 / 1024).toFixed(2)} MiB`);
 }
 rmSync(`${out}/.page`, { recursive: true, force: true });
+
+// 스토어 제출 꾸러미(docs/install/store-submission.md). 설명문과 스크린샷은 apps/extension/store에서,
+// 아이콘은 정본 아이콘을 줄인 앱 아이콘에서 가져오고, 각 스토어 폴더에 그 스토어의 ZIP을 둔다(하드 링크).
+const store = `${out}/store`;
+cpSync("apps/extension/store", store, { recursive: true });
+mkdirSync(`${store}/icons`, { recursive: true });
+for (const size of [128, 1024]) cpSync(`apps/client/src/assets/icons/icon-${size}.png`, `${store}/icons/icon-${size}.png`);
+for (const target of targets) linkSync(`${out}/wonboard-${target}-${version}.zip`, `${store}/${target}/wonboard-${target}-${version}.zip`);
+console.log(`${store}  스토어 제출 꾸러미`);
