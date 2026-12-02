@@ -223,3 +223,25 @@ test("files dropped outside the body stay in Wonboard: the photo goes into the p
   await page.getByRole("button", { name: "Open file library", exact: true }).click();
   await expect(page.getByRole("dialog").getByText("memo.txt")).toBeVisible();
 });
+
+test("a photo without a file type still goes into the post, and a failed library upload stays visible after it", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Add title" }).fill("형식 없는 사진과 큰 파일");
+  const body = page.getByRole("textbox", { name: "Document body" });
+  await body.fill("본문");
+  await page.evaluate(async () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 40, height: 30 });
+    canvas.getContext("2d")!.fillRect(0, 0, 40, 30);
+    const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
+    const data = new DataTransfer();
+    // 형식 표시가 빈 PNG와, 파일 보관함 한도(20 MiB)를 넘는 파일을 함께 놓는다.
+    data.items.add(new File([blob], "photo", { type: "" }));
+    data.items.add(new File([new Uint8Array(21 * 1024 * 1024)], "big.pdf", { type: "application/pdf" }));
+    const title = document.querySelector<HTMLElement>("[aria-label='Add title']")!;
+    title.dispatchEvent(new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true }));
+    title.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
+  });
+  await expect(body.locator("img")).toHaveCount(1);
+  await expect(page.getByText("Each file must be 20 MiB or smaller.")).toBeVisible();
+  await expect(page.getByText("Files added to the file library:")).toHaveCount(0);
+});

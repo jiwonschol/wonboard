@@ -14,6 +14,7 @@ import {
   plainText,
   limits,
   DocumentError,
+  imageMime,
   type Locale,
   type Draft,
 } from "@wonboard/document";
@@ -40,8 +41,6 @@ import { download } from "./pcSave";
 import { PcSaveMenu, PrintDocument } from "./PcSaveMenu";
 import { AboutLinks, appVersion } from "./AboutLinks";
 import appIcon from "./assets/icons/icon-48.png";
-
-const imageTypes = ["image/png", "image/jpeg"];
 
 export default function App({
   onLogout,
@@ -339,9 +338,12 @@ export default function App({
     instance: EditorHandle,
   ) {
     // 끌어 놓거나 붙여 넣은 것 중 PNG·JPEG 사진만 글에 넣고, 나머지 파일은 파일 보관함에 올린다.
-    const files = fileLibrary ? incoming.filter((file) => imageTypes.includes(file.type)) : incoming;
-    const others = fileLibrary ? incoming.filter((file) => !imageTypes.includes(file.type)) : [];
-    if (others.length) await storeInLibrary(others);
+    // 형식 표시(File.type)는 비어 있을 수 있어 파일 앞 바이트로 가린다. 사진 검사는 importImages가 한다.
+    const photo = fileLibrary ? await Promise.all(incoming.map(isPhoto)) : null;
+    const files = photo ? incoming.filter((_, index) => photo[index]) : incoming;
+    const others = photo ? incoming.filter((_, index) => !photo[index]) : [];
+    // 보관함에 못 올린 파일이 있으면 사진을 넣은 뒤에도 그 실패를 알린다.
+    const libraryFailure = others.length ? await storeInLibrary(others) : undefined;
     if (!files.length) return;
     const snapshot = writer.snapshot();
     if (!snapshot || busy || importing.current) return;
@@ -377,7 +379,8 @@ export default function App({
         )
       )
         throw new Error("imageInsertFailed");
-      setNotice("");
+      if (libraryFailure) report(libraryFailure);
+      else setNotice("");
     } catch (e) {
       report(e);
     } finally {
@@ -385,20 +388,30 @@ export default function App({
       setBusy(false);
     }
   }
-  async function storeInLibrary(files: File[]) {
-    if (!fileLibrary || busy || importing.current) return;
+  async function isPhoto(file: File) {
+    try {
+      imageMime(new Uint8Array(await file.slice(0, 8).arrayBuffer()));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  async function storeInLibrary(files: File[]): Promise<unknown> {
+    if (!fileLibrary || busy || importing.current) return undefined;
     importing.current = true;
     setBusy(true);
     let stored = 0;
+    let failure: unknown;
     try {
       for (const file of files) {
-        try { await fileLibrary.upload(file); stored++; } catch (e) { report(e); }
+        try { await fileLibrary.upload(file); stored++; } catch (e) { failure ??= e; report(e); }
       }
     } finally {
       importing.current = false;
       setBusy(false);
     }
     if (stored) setStoredFiles(stored);
+    return failure;
   }
   dropFiles.current = (files) => {
     if (editor && !writer.readOnly && !writer.recovery.length) void images(files, editor.state.selection.from, editor);
