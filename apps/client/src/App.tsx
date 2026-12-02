@@ -41,6 +41,8 @@ import { PcSaveMenu, PrintDocument } from "./PcSaveMenu";
 import { AboutLinks, appVersion } from "./AboutLinks";
 import appIcon from "./assets/icons/icon-48.png";
 
+const imageTypes = ["image/png", "image/jpeg"];
+
 export default function App({
   onLogout,
   storageMode = "local",
@@ -114,6 +116,7 @@ export default function App({
   const [trashFailures, setTrashFailures] = useState<number | null>(null);
   const importing = useRef(false);
   const [notice, setNotice] = useState("");
+  const [storedFiles, setStoredFiles] = useState<number | null>(null);
   const [backupResult, setBackupResult] = useState<{ kind: "backup" | "restore"; count: number; failed: number; skipped: number } | null>(null);
   const [persistent, setPersistent] = useState<boolean | null>(null);
   const [usage, setUsage] = useState("");
@@ -320,10 +323,15 @@ export default function App({
     }
   }
   async function images(
-    files: File[],
+    incoming: File[],
     position: number,
     instance: EditorHandle,
   ) {
+    // 끌어 놓거나 붙여 넣은 것 중 PNG·JPEG 사진만 글에 넣고, 나머지 파일은 파일 보관함에 올린다.
+    const files = fileLibrary ? incoming.filter((file) => imageTypes.includes(file.type)) : incoming;
+    const others = fileLibrary ? incoming.filter((file) => !imageTypes.includes(file.type)) : [];
+    if (others.length) await storeInLibrary(others);
+    if (!files.length) return;
     const snapshot = writer.snapshot();
     if (!snapshot || busy || importing.current) return;
     importing.current = true;
@@ -365,6 +373,21 @@ export default function App({
       importing.current = false;
       setBusy(false);
     }
+  }
+  async function storeInLibrary(files: File[]) {
+    if (!fileLibrary || busy || importing.current) return;
+    importing.current = true;
+    setBusy(true);
+    let stored = 0;
+    try {
+      for (const file of files) {
+        try { await fileLibrary.upload(file); stored++; } catch (e) { report(e); }
+      }
+    } finally {
+      importing.current = false;
+      setBusy(false);
+    }
+    if (stored) setStoredFiles(stored);
   }
   dropFiles.current = (files) => {
     if (editor && !writer.readOnly && !writer.recovery.length) void images(files, editor.state.selection.from, editor);
@@ -621,6 +644,10 @@ export default function App({
           <button disabled={busy} onClick={() => void writer.discardCopy(copy)}>{t("discardEdits")}</button>
         </div>;
       })}
+      {storedFiles !== null && <div className="notice" role="status">{t("filesStoredInLibrary", { count: storedFiles })}
+        <button onClick={() => { setStoredFiles(null); openFiles(false); }}>{t("openFileLibrary")}</button>
+        <button aria-label={t("close")} onClick={() => setStoredFiles(null)}><Icon name="close" /></button>
+      </div>}
       {trashUndo && <div className="notice" role="status">{t("trashMoved")}
         <button disabled={busy} onClick={async () => { if (await writer.restoreFromTrash(trashUndo)) setTrashUndo(null); }}>{t("trashUndo")}</button>
         <button aria-label={t("close")} onClick={() => setTrashUndo(null)}><Icon name="close" /></button></div>}

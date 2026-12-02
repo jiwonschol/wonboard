@@ -197,7 +197,7 @@ test("left document list switches saved drafts without losing titles or content;
   expect(sidebar!.x + sidebar!.width).toBeLessThanOrEqual(390);
 });
 
-test("a photo dropped outside the body is attached to the post instead of opening in the browser", async ({ page }) => {
+test("files dropped outside the body stay in Wonboard: the photo goes into the post and another file into the file library", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("textbox", { name: "Add title" }).fill("끌어 놓은 사진");
   const body = page.getByRole("textbox", { name: "Document body" });
@@ -209,6 +209,7 @@ test("a photo dropped outside the body is attached to the post instead of openin
     const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
     const data = new DataTransfer();
     data.items.add(new File([blob], "dropped.png", { type: "image/png" }));
+    data.items.add(new File(["메모 내용"], "memo.txt", { type: "text/plain" }));
     const title = document.querySelector<HTMLElement>("[aria-label='Add title']")!;
     const over = new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true });
     title.dispatchEvent(over);
@@ -218,5 +219,7 @@ test("a photo dropped outside the body is attached to the post instead of openin
   });
   expect(prevented).toEqual({ over: true, drop: true });
   await expect(body.locator("img")).toHaveCount(1);
-  await expect(page.getByRole("status").last()).toHaveText("Saved locally");
+  await expect(page.getByRole("status").filter({ hasText: "Added 1 files to the file library." })).toBeVisible();
+  await page.getByRole("button", { name: "Open file library", exact: true }).click();
+  await expect(page.getByRole("dialog").getByText("memo.txt")).toBeVisible();
 });
