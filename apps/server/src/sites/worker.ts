@@ -87,10 +87,12 @@ async function publicImage(request: Request, env: SitesEnv, id: string) {
   if (!object) throw new HttpError(404, "notFound");
   let filename = "image";
   try { filename = encodeURIComponent(row.filename ?? "image").replace(/'/g, "%27"); } catch {}
-  // Never cache a visibility decision. Withdrawal is checked on every request.
+  // 독자 트래픽은 요청 수로 Sites 요금이 되므로, 같은 독자가 다시 열 때는 그 브라우저가 하루 동안 재사용한다.
+  // private이라 게시판 프록시 같은 공유 캐시는 저장하지 않는다. 게시 취소는 새 독자에게 바로 적용되고,
+  // 이미 본 독자의 브라우저에는 최대 하루 남는다.
   const headers = { "Content-Type": row.mime, "Content-Length": String(object.size),
     "Content-Disposition": `inline; filename*=UTF-8''${filename}`,
-    "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff",
     "Cross-Origin-Resource-Policy": "cross-origin" };
   if (request.method === "HEAD") { await object.body.cancel(); return new Response(null, { headers }); }
   return new Response(object.body, { headers });
