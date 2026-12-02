@@ -9,6 +9,7 @@ import {
 import { translator } from "@wonboard/locales";
 import { trashDaysRemaining, trashExpired } from "./trash";
 import { newestDraftFirst } from "./storage";
+import type { StorageMode } from "./draftRepository";
 
 function excerpt(draft: Draft): string {
   try {
@@ -38,7 +39,7 @@ export function WritingLibrary({
   list: Draft[];
   locale: Locale;
   busy: boolean;
-  storageMode?: "local" | "sites" | "desktop";
+  storageMode?: StorageMode;
   clockNow?(): number;
   onSelect(draft: Draft): Promise<void>;
   onCreate(): void;

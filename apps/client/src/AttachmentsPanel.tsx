@@ -10,6 +10,7 @@ import {
 } from "@wonboard/document";
 import { translator } from "@wonboard/locales";
 import type { Locale } from "@wonboard/document";
+import type { StorageMode } from "./draftRepository";
 
 function VideoOptions({
   video,
@@ -100,7 +101,7 @@ export function AttachmentsPanel({
   onRename(value: boolean): void;
   onStorage(): void;
   onFiles?(): void;
-  storageMode?: "local" | "sites" | "desktop";
+  storageMode?: StorageMode;
 }) {
   const t = translator(locale),
     input = useRef<HTMLInputElement>(null);
@@ -308,7 +309,7 @@ export function AttachmentsPanel({
       <section className="storage-connection">
         <h2>{t("storageConnection")}</h2>
         <strong>{t(storageMode === "desktop" ? "deviceStorage" : storageMode === "sites" ? "sitesStorage" : "thisBrowser")}</strong>
-        <p className="help">{t(storageMode === "desktop" ? "deviceStorageHint" : storageMode === "sites" ? "sitesStorageHint" : "storageConnectionHint")}</p>
+        <p className="help">{t(storageMode === "desktop" ? "deviceStorageHint" : storageMode === "sites" ? "sitesStorageHint" : storageMode === "extension" ? "extensionStorageHint" : "storageConnectionHint")}</p>
         <button onClick={onStorage}>{t("storageDetails")}</button>
       </section>
     </div>

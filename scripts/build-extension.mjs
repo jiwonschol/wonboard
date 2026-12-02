@@ -1,0 +1,35 @@
+// Builds the browser extension into dist-extension/{chrome,whale,safari} and a ZIP for
+// each. The editor page is built once; each folder adds its own manifest.json.
+import { build } from "vite";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { extensionManifest, targets } from "../apps/extension/manifests.mjs";
+
+const out = "dist-extension";
+const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+rmSync(out, { recursive: true, force: true });
+await build({ configFile: "vite.extension.config.ts", mode: "extension", logLevel: "warn" });
+
+// Fail the build instead of shipping a page that the extension CSP would block.
+for (const file of readdirSync(`${out}/.page`, { recursive: true })) {
+  if (!/\.(html|js)$/.test(file)) continue;
+  const text = readFileSync(`${out}/.page/${file}`, "utf8");
+  if (file.endsWith(".html") && /<script(?![^>]*\ssrc="\/)[^>]*>/.test(text)) throw new Error(`Inline or remote script in ${file}`);
+  if (/\b(?:import|importScripts)\(\s*["'`]https?:/.test(text)) throw new Error(`Remote script import in ${file}`);
+}
+
+for (const target of targets) {
+  const dir = `${out}/${target}`;
+  cpSync(`${out}/.page`, dir, { recursive: true });
+  cpSync("apps/extension/static/_locales", `${dir}/_locales`, { recursive: true });
+  mkdirSync(`${dir}/icons`, { recursive: true });
+  for (const size of [16, 32, 48, 128]) cpSync(`apps/client/src/assets/icons/icon-${size}.png`, `${dir}/icons/icon-${size}.png`);
+  const manifest = extensionManifest(target, version);
+  if (manifest.background) cpSync("apps/extension/static/background.js", `${dir}/background.js`);
+  writeFileSync(`${dir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
+  const zip = `wonboard-${target}-${version}.zip`;
+  // -X drops extra file attributes so the archive does not depend on this machine.
+  execFileSync("zip", ["-qrX", `../${zip}`, "."], { cwd: dir });
+  console.log(`${dir}  ${out}/${zip}  ${(statSync(`${out}/${zip}`).size / 1024 / 1024).toFixed(2)} MiB`);
+}
+rmSync(`${out}/.page`, { recursive: true, force: true });

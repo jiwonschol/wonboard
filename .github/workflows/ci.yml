@@ -43,6 +43,9 @@ jobs:
       # 개발 서버의 시험용 로그인. 실행마다 새로 만든 무작위 값이고 저장소에 두지 않는다.
       - run: printf 'WONBOARD_LOGIN_ID=e2e-%s\nWONBOARD_LOGIN_PASSWORD=%s\n' "$(openssl rand -hex 6)" "$(openssl rand -hex 24)" > .env.local
       - run: pnpm test:e2e --project=chromium
+      # 확장판: 압축 해제한 dist-extension/chrome을 Chromium에 싣고 글·사진 복원, 맞춤법, 외부 요청 0건을 본다
+      - run: pnpm build:extension
+      - run: pnpm test:extension
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

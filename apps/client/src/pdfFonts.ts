@@ -9,6 +9,9 @@ type Face = { family: string; url: string; low: number; high: number; ranges: [n
 export type PdfFont = { pdf: PDFFont; source: Font; weight: number };
 const unquote = (value: string) => value.trim().replace(/^["']|["']$/g, "");
 const families = (value: string) => value.split(",").map(unquote);
+// 이 페이지와 같은 출처인지 본다. 확장 페이지(chrome-extension:, safari-web-extension:)는 브라우저에 따라
+// URL.origin이 "null"이 되므로 origin 문자열 대신 scheme과 host를 비교한다. data:·blob:·다른 사이트는 제외된다.
+const samePageOrigin = (url: URL) => url.protocol === location.protocol && url.host === location.host;
 
 function fontFaces(): Face[] {
   const faces: Face[] = [];
@@ -19,7 +22,7 @@ function fontFaces(): Face[] {
       const style = rule.style, src = /url\(["']?([^"')]+)["']?\)/.exec(style.getPropertyValue("src"));
       if (!src) continue;
       const url = new URL(src[1], base);
-      if (url.origin !== location.origin || !["http:", "https:", "file:"].includes(url.protocol)) continue;
+      if (!samePageOrigin(url)) continue;
       const weights = style.getPropertyValue("font-weight").split(/\s+/).map(Number);
       const ranges = style.getPropertyValue("unicode-range").split(",").filter(Boolean).map(range => {
         const [start, end] = range.trim().replace(/^U\+/i, "").split("-");
@@ -31,7 +34,7 @@ function fontFaces(): Face[] {
   }
   for (const sheet of document.styleSheets) {
     // 앱 CSS는 같은 출처다. 다른 출처의 확장 프로그램 스타일은 읽을 수 없고 내보낼 글꼴도 아니다.
-    if (sheet.href && new URL(sheet.href).origin !== location.origin) continue;
+    if (sheet.href && !samePageOrigin(new URL(sheet.href))) continue;
     read(sheet.cssRules, sheet.href ?? document.baseURI);
   }
   return faces;

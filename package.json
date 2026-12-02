@@ -16,10 +16,12 @@
     "build": "node scripts/check-spelling-data-policy.mjs && tsc --noEmit && vite build",
     "build:sites": "node scripts/check-spelling-data-policy.mjs && tsc --noEmit && vite build --mode sites && vite build --config vite.sites-worker.config.ts && node scripts/verify-sites-build.mjs",
     "build:site": "node scripts/build-site.mjs",
+    "build:extension": "node scripts/check-spelling-data-policy.mjs && tsc --noEmit && node scripts/build-extension.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run && node scripts/test-node-units.mjs",
     "test:e2e": "playwright test",
     "test:sites": "playwright test --config playwright.sites.config.ts",
+    "test:extension": "playwright test --config playwright.extension.config.ts",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {

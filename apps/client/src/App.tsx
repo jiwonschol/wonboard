@@ -44,9 +44,12 @@ import appIcon from "./assets/icons/icon-48.png";
 export default function App({
   onLogout,
   storageMode = "local",
+  onOpenWide,
 }: {
   onLogout: () => Promise<boolean>;
   storageMode?: StorageMode;
+  /** Extension side panel only: reopen the editor in a full browser tab. */
+  onOpenWide?: () => void;
 }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const t = translator(locale);
@@ -59,7 +62,11 @@ export default function App({
   const [filePanel, setFilePanel] = useState<"manage" | "pick" | null>(null);
   const fileTarget = useRef<{ documentId: string; editor: EditorHandle; selection: ReturnType<typeof captureAttachmentSelection> } | null>(null);
   const fileTrigger = useRef<HTMLElement | null>(null);
-  const [inspector, setInspector] = useState(true);
+  // 확장의 사이드 패널·사이드바(약 400px)에서는 설정 패널이 본문을 덮으므로, 글 목록 서랍과 같은
+  // 900px 기준으로 좁으면 닫힌 채 시작한다. 다른 판은 지금처럼 열린 채 시작한다.
+  const [inspector, setInspector] = useState(
+    () => storageMode !== "extension" || window.matchMedia("(min-width: 900px)").matches,
+  );
   const [insert, setInsert] = useState(false);
   const [overview, setOverview] = useState(false);
   const [options, setOptions] = useState(false);
@@ -431,6 +438,7 @@ export default function App({
           {t("newDocument")}
         </button>
         <span className="app-spacer" />
+        {onOpenWide && <button onClick={onOpenWide}>{t("openWide")}</button>}
         <span className="local-mode">{t(storageMode === "desktop" ? "deviceStorage" : storageMode === "sites" ? "sitesStorage" : "noCloud")}</span>
         <select
           aria-label={t("language")}
@@ -440,7 +448,7 @@ export default function App({
           <option value="ko">한국어</option>
           <option value="en">English</option>
         </select>
-        {storageMode !== "desktop" && <button disabled={busy} onClick={() => void logout()}>
+        {storageMode !== "desktop" && storageMode !== "extension" && <button disabled={busy} onClick={() => void logout()}>
           {t("logout")}
         </button>}
       </div>
@@ -522,7 +530,7 @@ export default function App({
           </button>
           {/* 공유는 Sites판에서만 된다. 다른 판에서는 눌리지 않는 단추 대신 그 사실을 알린다. */}
           <button className="publish-button" disabled={storageMode === "sites" && (busy || writer.readOnly || writer.recovery.length > 0)}
-            onClick={() => storageMode === "sites" ? setPublication(true) : setNotice("shareOnSites")}>
+            onClick={() => storageMode === "sites" ? setPublication(true) : setNotice(storageMode === "extension" ? "shareInExtension" : "shareOnSites")}>
             {t("share")}
           </button>
           <button className="pc-save-button" aria-expanded={pcSave}
@@ -724,8 +732,8 @@ export default function App({
           </label>
           <hr />
           <h2>{t("storage")}</h2>
-          <p>{t(storageMode === "desktop" ? "deviceStorageHint" : storageMode === "sites" ? "sitesStorageHint" : "localOnly")}</p>
-          {storageMode === "local" && <>
+          <p>{t(storageMode === "desktop" ? "deviceStorageHint" : storageMode === "sites" ? "sitesStorageHint" : storageMode === "extension" ? "extensionLocalOnly" : "localOnly")}</p>
+          {(storageMode === "local" || storageMode === "extension") && <>
           <p>{usage}</p>
           {persistent !== null ? (
             <p>{t(persistent ? "persistent" : "notPersistent")}</p>
