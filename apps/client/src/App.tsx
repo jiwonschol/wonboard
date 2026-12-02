@@ -127,6 +127,7 @@ export default function App({
   const importing = useRef(false);
   const [notice, setNotice] = useState("");
   const [storedFiles, setStoredFiles] = useState<number | null>(null);
+  const [libraryChanges, setLibraryChanges] = useState(0);
   const [backupResult, setBackupResult] = useState<{ kind: "backup" | "restore"; count: number; failed: number; skipped: number } | null>(null);
   const [persistent, setPersistent] = useState<boolean | null>(null);
   const [usage, setUsage] = useState("");
@@ -410,7 +411,7 @@ export default function App({
       importing.current = false;
       setBusy(false);
     }
-    if (stored) setStoredFiles(stored);
+    if (stored) { setStoredFiles(stored); setLibraryChanges((value) => value + 1); }
     return failure;
   }
   dropFiles.current = (files) => {
@@ -671,7 +672,7 @@ export default function App({
       })}
       {storedFiles !== null && <div className="notice" role="status">
         <span>{t("filesStoredInLibrary", { count: storedFiles })}{" "}
-          <button className="notice-action" onClick={() => { setStoredFiles(null); openFiles(false); }}>{t("openFileLibrary")}</button></span>
+          <button className="notice-action" disabled={busy} onClick={() => { setStoredFiles(null); openFiles(false); }}>{t("openFileLibrary")}</button></span>
         <button aria-label={t("close")} onClick={() => setStoredFiles(null)}><Icon name="close" /></button>
       </div>}
       {trashUndo && <div className="notice" role="status">{t("trashMoved")}
@@ -683,7 +684,7 @@ export default function App({
           <WritingLibrary
             onFiles={fileLibrary ? () => openFiles(false) : undefined}
             trashFilter={trashFilter} onTrashFilter={setTrashFilter}
-            fileTrash={fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={false} embeddedTrash
+            fileTrash={fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={false} changes={libraryChanges} embeddedTrash
               onInsert={insertLibraryFiles} onClose={() => setTrashFilter(null)} /> : undefined}
             clockNow={writer.clockNow}
             storageMode={storageMode}
@@ -860,7 +861,7 @@ export default function App({
       {trashDialog && <TrashDialog locale={locale} action={trashDialog.action} count={trashDialog.count} working={busy}
         message={writer.error ? t(Object.hasOwn(en, writer.error) ? writer.error as MessageKey : "storageFailed") : ""}
         onConfirm={() => executeTrash(trashDialog.action, trashDialog.value)} onClose={() => setTrashDialog(null)} />}
-      {filePanel && fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={filePanel === "pick"} onTrash={() => { closeFiles(); setLibrary(true); setTrashFilter("files"); }} onInsert={insertLibraryFiles} onClose={closeFiles}
+      {filePanel && fileLibrary ? <FileLibraryPanel library={fileLibrary} locale={locale} picking={filePanel === "pick"} changes={libraryChanges} onTrash={() => { closeFiles(); setLibrary(true); setTrashFilter("files"); }} onInsert={insertLibraryFiles} onClose={closeFiles}
         canUpdateWriting={!writer.readOnly && writer.recovery.length === 0}
         beforeWritingUpdate={async id => {
           if (writerState.current.recovery.length || writerState.current.readOnly) return false;

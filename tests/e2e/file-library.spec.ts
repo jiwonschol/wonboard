@@ -121,3 +121,20 @@ test("in a narrow window the options menu still opens the file library", async (
     await expect(panel).toHaveCount(0);
   }
 });
+
+test("a file dropped while the file library is open appears in its list right away", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("textbox", { name: "Add title" })).toBeVisible();
+  await page.getByRole("button", { name: "Options", exact: true }).click();
+  await page.getByRole("dialog", { name: "Options" }).getByRole("button", { name: "File library", exact: true }).click();
+  const panel = page.locator(".file-library-panel");
+  await expect(panel).toBeVisible();
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(["일정"], "dropped-into-library.txt", { type: "text/plain" }));
+    const target = document.querySelector<HTMLElement>(".file-library-panel")!;
+    target.dispatchEvent(new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true }));
+    target.dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
+  });
+  await expect(panel.getByText("dropped-into-library.txt")).toBeVisible();
+});
