@@ -1,5 +1,5 @@
 import fontkit, { type Font } from "@pdf-lib/fontkit";
-import decompress from "woff2-encoder/decompress";
+import { decompressWoff2 } from "./woff2";
 import { type PDFDocument, type PDFFont } from "pdf-lib";
 
 // 편집기가 이미 싣는 같은 출처의 @font-face만 쓴다. 글이나 글자를 외부로 전송하지 않는다.
@@ -56,7 +56,7 @@ export function pdfFonts(document: PDFDocument) {
           buffer = fetch(face.url).then(async response => {
             if (!response.ok) throw new Error(`PDF font: ${response.status}`);
             const bytes = new Uint8Array(await response.arrayBuffer());
-            return String.fromCharCode(...bytes.subarray(0, 4)) === "wOF2" ? decompress(bytes) : bytes;
+            return String.fromCharCode(...bytes.subarray(0, 4)) === "wOF2" ? decompressWoff2(bytes) : bytes;
           });
           buffers.set(face.url, buffer);
         }

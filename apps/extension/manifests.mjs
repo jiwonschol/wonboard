@@ -15,6 +15,13 @@ export function storeVersion(version) {
 
 const icons = { 16: "icons/icon-16.png", 32: "icons/icon-32.png", 48: "icons/icon-48.png", 128: "icons/icon-128.png" };
 const toolbarIcons = { 16: icons[16], 32: icons[32] };
+// PDF 글꼴 해제(woff2-encoder)는 실행 중에 코드를 만들어 확장 페이지 정책에 막힌다. 그 일만
+// font-sandbox.html(확장 API가 없는 별도 출처)에서 하고, eval 허용은 그 페이지의 정책에만 둔다.
+// 확장 페이지 정책(extension_pages)은 기본값 그대로다. Safari는 sandbox 지원이 확인되지 않아 넣지 않는다.
+const fontSandbox = {
+  sandbox: { pages: ["font-sandbox.html"] },
+  content_security_policy: { sandbox: "sandbox allow-scripts; script-src 'self' 'unsafe-eval'; object-src 'none'" },
+};
 
 export function extensionManifest(target, version) {
   const base = {
@@ -34,12 +41,14 @@ export function extensionManifest(target, version) {
     action: { default_title: "__MSG_openTitle__", default_icon: toolbarIcons },
     side_panel: { default_path: "index.html?view=panel" },
     background: { service_worker: "background.js" },
+    ...fontSandbox,
   };
   // Whale cannot combine sidebar_action with action, so it gets neither action nor background.
   if (target === "whale") return {
     ...base,
     version_name: version,
     sidebar_action: { default_page: "index.html?view=panel", default_title: "__MSG_openTitle__", default_icon: toolbarIcons },
+    ...fontSandbox,
   };
   if (target === "safari") return {
     ...base,

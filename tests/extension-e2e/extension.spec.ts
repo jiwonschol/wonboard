@@ -1,6 +1,7 @@
 import { test as base, expect, chromium, type BrowserContext, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { unzipSync } from "../../packages/document/node_modules/fflate/esm/index.mjs";
 
 // 확장은 압축 해제한 dist-extension/chrome을 띄운다. 크롬 정식판은 137부터 --load-extension을
@@ -54,7 +55,8 @@ test("built manifests keep each browser's surface and no page access", () => {
     expect(manifest.manifest_version).toBe(3);
     expect(manifest).not.toHaveProperty("host_permissions");
     expect(manifest).not.toHaveProperty("content_scripts");
-    expect(manifest).not.toHaveProperty("content_security_policy");
+    // eval 허용은 PDF 글꼴 샌드박스 페이지의 정책에만 둔다. 확장 페이지 정책은 기본값 그대로다.
+    expect(Object.keys(manifest.content_security_policy ?? {})).toEqual(manifest === safari ? [] : ["sandbox"]);
     for (const permission of manifest.permissions) expect(["unlimitedStorage", "sidePanel"]).toContain(permission);
   }
   for (const target of ["chrome", "whale", "safari"])
@@ -116,16 +118,19 @@ test("Save to PC downloads a ZIP backup inside the extension", async ({ extensio
   expect(Object.keys(entries).filter(name => name.startsWith("media/"))).toHaveLength(1);
 });
 
-// PDF 직접 저장은 WOFF2 글꼴을 woff2-encoder(Emscripten embind)로 풀고, embind는 실행 중에
-// new Function으로 코드를 만든다. Manifest V3 확장 페이지는 'unsafe-eval'을 허용하지 않으므로
-// 확장판은 「PDF로 저장」을 숨기고 인쇄 창의 PDF 저장을 안내한다(계획서 §8 B 기록).
-test("Save to PC replaces direct PDF with print guidance inside the extension", async ({ extension: { context, id } }) => {
+// PDF 글꼴(WOFF2)은 확장 페이지 정책에 막히는 woff2-encoder 대신 font-sandbox.html 안에서 푼다.
+test("Save to PC downloads a PDF with Korean text inside the extension", async ({ extension: { context, id, outside } }) => {
   const page = await openEditor(context, id);
+  await writeWithPhoto(page, "확장 PDF");
   await page.getByRole("button", { name: "Save to PC", exact: true }).click();
-  const menu = page.locator(".pc-save-menu");
-  await expect(menu.getByRole("button", { name: "Save as PDF", exact: true })).toHaveCount(0);
-  await expect(menu.getByRole("button", { name: "Print", exact: true })).toBeVisible();
-  await expect(menu).toContainText("choose Save as PDF in the print window");
+  const pdfDownload = page.waitForEvent("download", { timeout: 30000 });
+  await page.getByRole("button", { name: "Save as PDF", exact: true }).click();
+  const pdfFile = await pdfDownload;
+  expect(pdfFile.suggestedFilename().normalize("NFC")).toBe("확장 PDF.pdf");
+  const pdf = await getDocument({ data: new Uint8Array(readFileSync((await pdfFile.path())!)), useSystemFonts: false }).promise;
+  const text = (await (await pdf.getPage(1)).getTextContent()).items.map(item => "str" in item ? item.str : "").join("");
+  expect(text).toContain("한글 문장이 PDF에 들어갑니다.");
+  expect(outside).toEqual([]);
 });
 
 test("side panel width offers a wide tab and keeps the format bar and photo width usable", async ({ extension: { context, id } }, testInfo) => {

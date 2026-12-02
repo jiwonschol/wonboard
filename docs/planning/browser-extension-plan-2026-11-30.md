@@ -228,17 +228,17 @@ Google Chrome, Whale, Safari, Xcode가 설치돼 있다. Xcode에는 `safari-web
 ### B (2026-12-02, 브랜치 `claude/browser-extension-cddcc5`, main `9091d33`에서 시작)
 
 - 시작 전 기준선(main `9091d33`): `test` vitest 286건·노드 720건 통과, `typecheck` 통과, `test:e2e` 628건 통과·21건 실패·2건 건너뜀. 실패 중 16건은 위 기준선과 같은 `history.spec.ts`이고, 5건(크로미움 맞춤법 4건, WebKit 맞춤법 1건)은 같은 시간에 확장 시험을 함께 돌린 부하로 시간이 넘친 것으로 본다. 비교는 위 기준선의 633건으로 한다.
-- 게이트 B①: `build:extension`이 `dist-extension/chrome`·`whale`·`safari`와 ZIP 세 개를 만든다. ZIP은 각각 43.27 MiB이고, 대부분이 글꼴 11종의 unicode-range 부분 파일(약 2천 개)과 맞춤법 사전(워커 6.9MB)이다.
-- 게이트 B②: 노드 단위 시험(`tests/unit/extension-manifest.test.mjs`)과 확장 e2e의 첫 시험이 매니페스트를 검사한다. 크롬 `side_panel`, 웨일 `sidebar_action`·`action` 없음, 세 곳 모두 `host_permissions`·`content_scripts`·`content_security_policy` 없음.
+- 게이트 B①: `build:extension`이 `dist-extension/chrome`·`whale`·`safari`와 ZIP 세 개를 만든다. ZIP은 크롬·웨일 43.40 MiB(PDF 글꼴 샌드박스 0.3MB 포함), Safari 43.27 MiB이고, 대부분이 글꼴 11종의 unicode-range 부분 파일(약 2천 개)과 맞춤법 사전(워커 6.9MB)이다.
+- 게이트 B②: 노드 단위 시험(`tests/unit/extension-manifest.test.mjs`)과 확장 e2e의 첫 시험이 매니페스트를 검사한다. 크롬 `side_panel`, 웨일 `sidebar_action`·`action` 없음, 세 곳 모두 `host_permissions`·`content_scripts` 없음. `content_security_policy`는 크롬·웨일에 PDF 글꼴 샌드박스용 `sandbox` 키 하나만 있고, Safari에는 없다.
 - 권한은 크롬 `unlimitedStorage`·`sidePanel`, 웨일·Safari `unlimitedStorage`다. 원보드는 `chrome.storage`를 쓰지 않아 `storage`는 넣지 않았다(쓰지 않는 권한은 크롬 웹스토어 거절 사유).
 - 게이트 B③(크로미움, `test:extension`): 글과 사진 → 확장 페이지 새로 고침 → 복원, 맞춤법 제안("can built" → "can build") 표시, 시작부터 끝까지 확장 밖으로 나간 요청 0건. 통과.
-- 게이트 B⑤: ZIP 백업 내려받기는 통과. **PDF 직접 저장은 실패.** PDF용 WOFF2 해제(`woff2-encoder`, Emscripten embind)가 실행 중에 `new Function`을 쓰고, MV3 확장 페이지는 `unsafe-eval`을 허용하지 않는다. `'wasm-unsafe-eval'`로는 풀리지 않았고, fontkit 내장 WOFF2 해석기는 가변 글꼴에서 깨진다. §3.2의 "WebAssembly 없음"은 이 의존성을 놓쳤다. 해결 방향(샌드박스 페이지 또는 인쇄 안내)은 지원이 정한다. 그때까지 확장판의 「PC 저장」은 「PDF로 저장」을 숨기고 인쇄 창의 PDF 저장을 안내한다(Codex 리뷰 반영, e2e로 확인).
+- 게이트 B⑤: ZIP 백업 내려받기는 통과. PDF 직접 저장은 크롬·웨일에서 통과, Safari는 인쇄 안내. PDF용 WOFF2 해제(`woff2-encoder`, Emscripten embind)가 실행 중에 `new Function`을 쓰고, MV3 확장 페이지는 `unsafe-eval`을 허용하지 않는다(`'wasm-unsafe-eval'`로는 풀리지 않았고, fontkit 내장 WOFF2 해석기는 가변 글꼴에서 깨진다). §3.2의 "WebAssembly 없음"은 이 의존성을 놓쳤다. 지원의 결정(2026-12-02, "샌드박스로 풀기")에 따라 매니페스트 `sandbox` 페이지 `font-sandbox.html`에서 글꼴만 푼다. 이 페이지는 확장 API가 없는 별도 출처이고, `'unsafe-eval'`은 `content_security_policy.sandbox`에만 있다. 확장 페이지 정책은 기본값이다. 편집기는 숨은 iframe으로 WOFF2 바이트를 보내 풀린 바이트를 받는다(`apps/client/src/woff2.ts`의 `setWoff2Decompressor`, `apps/extension/src/fontSandboxClient.ts`). 크롬은 e2e로, 웨일 4.39는 Playwright로 한글 본문이 든 PDF를 내려받아 글자를 읽어 확인했다. Safari는 `sandbox` 지원을 확인하지 못해 키를 넣지 않았고, 「PDF로 저장」 대신 인쇄 창의 PDF 저장을 안내한다. 웹판 `pc-save.spec.ts` 10건은 바뀐 코드에서 그대로 통과한다.
 - 게이트 B④ 웨일(4.39.410.14): 압축 해제한 `dist-extension/whale`을 웨일 실행 파일에 싣고(Playwright, `--load-extension`), 사이드바 페이지(`index.html?view=panel`)를 400px로 열어 한글 제목·본문과 사진을 넣고, 웨일을 완전히 끈 뒤 다시 열어 글과 사진이 복원되는 것을 확인했다. 웨일은 `sidebar_action` 매니페스트를 오류 없이 받았다. 웨일 사이드바 단추를 눌러 여는 것 자체는 화면 조작 도구가 브라우저를 클릭할 수 없어 확인하지 못했다.
 - 게이트 B④ Safari: `xcrun safari-web-extension-converter`(경고 0건)로 Xcode 프로젝트를 만들고 서명 없이 빌드해 앱을 실행했고, 확장이 시스템에 등록됐다(`pluginkit`). Safari 설정에서 "서명되지 않은 확장 허용"을 켜려면 비밀번호가 필요하고, 화면 조작 도구는 Safari를 클릭할 수 없어 Safari 안의 글쓰기·재시작 확인은 하지 못했다. 지원이 할 일로 남긴다. 변환기에 `--bundle-identifier dev.wonboard.local`처럼 앱 이름과 다른 끝을 주면 앱과 확장의 식별자가 어긋나 빌드가 실패한다(D에서 참고).
 - 게이트 B⑥ 좁은 폭: 400px에서 서식 막대가 한 화면에 다 보이고, 사진을 고른 뒤 설정 패널에서 폭을 240px로 바꿀 수 있으며 가로 넘침이 없다. 설정 패널은 이 폭에서 본문을 덮으므로 확장판은 900px보다 좁으면 닫힌 채 시작한다. 「넓게 열기」는 같은 편집기를 탭에서 연다.
 - `test`: vitest 286건, 노드 722건(새 매니페스트 시험 2건) 통과. `typecheck`·`build:site`·`build:desktop` 통과.
 - `test:e2e`(새 코드, 다른 시험과 겹치지 않게 단독 실행): 633건 통과, 16건 실패, 2건 건너뜀. 실패 16건은 기준선과 같은 `history.spec.ts`의 같은 16건이다. 통과 개수가 기준선 633건과 같다.
-- `test:extension`: 5건 통과(PDF 대신 인쇄 안내, 넓게 열기가 보던 글을 그대로 여는 것 포함).
+- `test:extension`: 5건 통과(한글 PDF 내려받기, 넓게 열기가 보던 글을 그대로 여는 것 포함).
 - 「넓게 열기」는 지금 글을 저장한 뒤 `index.html?document=<id>`로 열어 같은 글을 보여 준다(Codex 리뷰 반영).
 
 ---

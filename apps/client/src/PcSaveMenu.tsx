@@ -76,7 +76,7 @@ function TextWarning({ locale, photos, onConfirm, onClose }: { locale: Locale; p
 
 export function PcSaveMenu({ locale, disabled, pdfUnavailable = false, formatsDisabled, snapshot, onPrint, onDesktopPdf, onBackup, onBackupAll, onNotice, onError, onClose }: {
   locale: Locale; disabled: boolean;
-  /** 확장판은 PDF 글꼴 해제(woff2-encoder)가 MV3 보안 정책에 막혀 직접 저장 대신 인쇄를 안내한다. */
+  /** 글꼴 해제 샌드박스가 없는 확장판(Safari)은 PDF 직접 저장 대신 인쇄를 안내한다. */
   pdfUnavailable?: boolean;
   /** 읽기 전용으로 얼어붙은 글은 내용을 믿을 수 없어 백업만 받는다. */
   formatsDisabled: boolean;

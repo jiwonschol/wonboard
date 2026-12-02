@@ -14,7 +14,9 @@ test("each browser manifest keeps its surface and asks for no page access", () =
     assert.equal(manifest.manifest_version, 3);
     assert.equal("host_permissions" in manifest, false);
     assert.equal("content_scripts" in manifest, false);
-    assert.equal("content_security_policy" in manifest, false);
+    // eval is allowed only on the PDF font sandbox page; the extension page policy stays default.
+    assert.deepEqual(Object.keys(manifest.content_security_policy ?? {}), manifest === safari ? [] : ["sandbox"]);
+    assert.deepEqual(manifest.sandbox?.pages ?? [], manifest === safari ? [] : ["font-sandbox.html"]);
     assert.equal(manifest.permissions.includes("sidePanel"), manifest === chrome);
   }
 });

@@ -46,6 +46,7 @@ export default function App({
   storageMode = "local",
   onOpenWide,
   initialDocumentId,
+  pdfUnavailable = false,
 }: {
   onLogout: () => Promise<boolean>;
   storageMode?: StorageMode;
@@ -53,6 +54,8 @@ export default function App({
   onOpenWide?: (documentId: string) => void;
   /** Document to open first instead of the newest one. */
   initialDocumentId?: string;
+  /** Direct PDF download cannot run here (an extension without its font sandbox); Save to PC suggests Print. */
+  pdfUnavailable?: boolean;
 }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const t = translator(locale);
@@ -767,7 +770,7 @@ export default function App({
           <button onClick={() => setOptions(false)}>{t("close")}</button>
         </div>
       ) : null}
-      {pcSave ? <PcSaveMenu locale={locale} disabled={busy} pdfUnavailable={storageMode === "extension"} formatsDisabled={writer.readOnly} snapshot={writer.snapshot}
+      {pcSave ? <PcSaveMenu locale={locale} disabled={busy} pdfUnavailable={pdfUnavailable} formatsDisabled={writer.readOnly} snapshot={writer.snapshot}
         onPrint={() => { const snapshot = writer.snapshot(); if (snapshot) setPrinting({ key: Date.now(), draft: snapshot }); }} onBackup={() => void (writer.readOnly ? recoveryBackup() : backup())}
         onDesktopPdf={() => { const snapshot = writer.snapshot(); if (snapshot) setPrinting({ key: Date.now(), draft: snapshot, pdf: true }); }}
         onBackupAll={() => void backupAll()} onNotice={setNotice} onError={report} onClose={() => setPcSave(false)} /> : null}

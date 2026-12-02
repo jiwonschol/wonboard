@@ -9,6 +9,10 @@ const out = "dist-extension";
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 rmSync(out, { recursive: true, force: true });
 await build({ configFile: "vite.extension.config.ts", mode: "extension", logLevel: "warn" });
+// 글꼴 샌드박스 페이지(출처가 "null")는 모듈 스크립트를 싣지 못하므로 일반 스크립트(IIFE)로 따로 만든다.
+await build({ configFile: false, logLevel: "warn", build: { outDir: `${out}/.page`, emptyOutDir: false,
+  lib: { entry: "apps/extension/src/fontSandbox.ts", formats: ["iife"], name: "wonboardFontSandbox", fileName: () => "font-sandbox.js" } } });
+cpSync("apps/extension/static/font-sandbox.html", `${out}/.page/font-sandbox.html`);
 
 // Fail the build instead of shipping a page that the extension CSP would block.
 for (const file of readdirSync(`${out}/.page`, { recursive: true })) {
@@ -26,6 +30,7 @@ for (const target of targets) {
   for (const size of [16, 32, 48, 128]) cpSync(`apps/client/src/assets/icons/icon-${size}.png`, `${dir}/icons/icon-${size}.png`);
   const manifest = extensionManifest(target, version);
   if (manifest.background) cpSync("apps/extension/static/background.js", `${dir}/background.js`);
+  if (!manifest.sandbox) for (const file of ["font-sandbox.html", "font-sandbox.js"]) rmSync(`${dir}/${file}`);
   writeFileSync(`${dir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
   const zip = `wonboard-${target}-${version}.zip`;
   // -X drops extra file attributes so the archive does not depend on this machine.
