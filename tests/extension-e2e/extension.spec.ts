@@ -1,7 +1,6 @@
 import { test as base, expect, chromium, type BrowserContext, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { unzipSync } from "../../packages/document/node_modules/fflate/esm/index.mjs";
 
 // 확장은 압축 해제한 dist-extension/chrome을 띄운다. 크롬 정식판은 137부터 --load-extension을
@@ -118,19 +117,15 @@ test("Save to PC downloads a ZIP backup inside the extension", async ({ extensio
 });
 
 // PDF 직접 저장은 WOFF2 글꼴을 woff2-encoder(Emscripten embind)로 풀고, embind는 실행 중에
-// new Function으로 코드를 만든다. Manifest V3 확장 페이지는 'unsafe-eval'을 어떤 설정으로도
-// 허용하지 않아 지금은 여기서 멈춘다(계획서 §8 B 기록). 길을 정하면 fixme를 푼다.
-test.fixme("Save to PC downloads a PDF inside the extension", async ({ extension: { context, id } }) => {
+// new Function으로 코드를 만든다. Manifest V3 확장 페이지는 'unsafe-eval'을 허용하지 않으므로
+// 확장판은 「PDF로 저장」을 숨기고 인쇄 창의 PDF 저장을 안내한다(계획서 §8 B 기록).
+test("Save to PC replaces direct PDF with print guidance inside the extension", async ({ extension: { context, id } }) => {
   const page = await openEditor(context, id);
-  await writeWithPhoto(page, "확장 PDF");
   await page.getByRole("button", { name: "Save to PC", exact: true }).click();
-  const pdfDownload = page.waitForEvent("download", { timeout: 30000 });
-  await page.getByRole("button", { name: "Save as PDF", exact: true }).click();
-  const pdfFile = await pdfDownload;
-  expect(pdfFile.suggestedFilename().normalize("NFC")).toBe("확장 PDF.pdf");
-  const pdf = await getDocument({ data: new Uint8Array(readFileSync((await pdfFile.path())!)), useSystemFonts: false }).promise;
-  const text = (await (await pdf.getPage(1)).getTextContent()).items.map(item => "str" in item ? item.str : "").join("");
-  expect(text).toContain("한글 문장이 PDF에 들어갑니다.");
+  const menu = page.locator(".pc-save-menu");
+  await expect(menu.getByRole("button", { name: "Save as PDF", exact: true })).toHaveCount(0);
+  await expect(menu.getByRole("button", { name: "Print", exact: true })).toBeVisible();
+  await expect(menu).toContainText("choose Save as PDF in the print window");
 });
 
 test("side panel width offers a wide tab and keeps the format bar and photo width usable", async ({ extension: { context, id } }, testInfo) => {
@@ -153,12 +148,23 @@ test("side panel width offers a wide tab and keeps the format bar and photo widt
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(400);
   await page.screenshot({ path: testInfo.outputPath("side-panel-400.png") });
 
+  // 예전 글을 고른 채 넓게 열면 새 탭도 그 글을 연다(가장 최근 글로 바뀌지 않는다).
+  const title = page.getByRole("textbox", { name: "Add title" });
+  await title.fill("넓게 열 글");
+  await expect(page.getByRole("status").last()).toHaveText("Saved locally");
+  await page.getByRole("button", { name: "New document", exact: true }).first().click();
+  await title.fill("나중에 쓴 글");
+  await expect(page.getByRole("status").last()).toHaveText("Saved locally");
+  await page.getByRole("button", { name: "Documents", exact: true }).first().click();
+  await page.locator(".document-list>button").filter({ hasText: "넓게 열 글" }).click();
+  await expect(title).toHaveValue("넓게 열 글");
   const wide = page.getByRole("button", { name: "Open in a tab", exact: true });
   await expect(wide).toBeVisible();
   const opened = context.waitForEvent("page");
   await wide.click();
   const tab = await opened;
   await tab.waitForLoadState();
-  expect(tab.url()).toBe(`chrome-extension://${id}/index.html`);
+  expect(new URL(tab.url()).pathname).toBe("/index.html");
+  await expect(tab.getByRole("textbox", { name: "Add title" })).toHaveValue("넓게 열 글");
   await expect(tab.getByRole("button", { name: "Open in a tab", exact: true })).toHaveCount(0);
 });

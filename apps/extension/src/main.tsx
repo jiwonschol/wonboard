@@ -8,11 +8,15 @@ import "../../client/src/style.css";
 declare const chrome: { tabs?: { create(options: { url: string }): unknown }; runtime: { getURL(path: string): string } } | undefined;
 
 // The Chrome side panel and the Whale sidebar load index.html?view=panel. There the
-// app bar offers to reopen the same editor in a full tab for wide layouts.
-const inPanel = new URLSearchParams(location.search).get("view") === "panel";
+// app bar offers to reopen the current document in a full tab (index.html?document=<id>).
+const params = new URLSearchParams(location.search);
+const inPanel = params.get("view") === "panel";
 const tabs = typeof chrome === "undefined" ? undefined : chrome.tabs;
-const openWide = inPanel && tabs ? () => { tabs.create({ url: chrome!.runtime.getURL("index.html") }); } : undefined;
+const openWide = inPanel && tabs ? (documentId: string) => {
+  tabs.create({ url: chrome!.runtime.getURL(`index.html?document=${encodeURIComponent(documentId)}`) });
+} : undefined;
 
 createRoot(document.getElementById("root")!).render(
-  <App storageMode="extension" onLogout={async () => false} onOpenWide={openWide} />,
+  <App storageMode="extension" onLogout={async () => false} onOpenWide={openWide}
+    initialDocumentId={params.get("document") ?? undefined} />,
 );

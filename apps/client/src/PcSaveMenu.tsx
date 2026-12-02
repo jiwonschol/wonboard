@@ -74,8 +74,10 @@ function TextWarning({ locale, photos, onConfirm, onClose }: { locale: Locale; p
   </dialog>;
 }
 
-export function PcSaveMenu({ locale, disabled, formatsDisabled, snapshot, onPrint, onDesktopPdf, onBackup, onBackupAll, onNotice, onError, onClose }: {
+export function PcSaveMenu({ locale, disabled, pdfUnavailable = false, formatsDisabled, snapshot, onPrint, onDesktopPdf, onBackup, onBackupAll, onNotice, onError, onClose }: {
   locale: Locale; disabled: boolean;
+  /** 확장판은 PDF 글꼴 해제(woff2-encoder)가 MV3 보안 정책에 막혀 직접 저장 대신 인쇄를 안내한다. */
+  pdfUnavailable?: boolean;
   /** 읽기 전용으로 얼어붙은 글은 내용을 믿을 수 없어 백업만 받는다. */
   formatsDisabled: boolean;
   snapshot(): Draft | null; onPrint(): void; onDesktopPdf(): void; onBackup(): void; onBackupAll(): void;
@@ -98,7 +100,7 @@ export function PcSaveMenu({ locale, disabled, formatsDisabled, snapshot, onPrin
   const current = formatsDisabled ? null : snapshot();
   return <div className="options-menu pc-save-menu" role="dialog" aria-label={t("pcSave")}>
     <p>{t("pcSaveHint")}</p>
-    <button disabled={formatsOff} onClick={() => {
+    {!pdfUnavailable && <><button disabled={formatsOff} onClick={() => {
       if (window.wonboardDesktopPdf) { onDesktopPdf(); onClose(); return; }
       const draft = snapshot();
       if (draft) void run(async () => {
@@ -107,9 +109,9 @@ export function PcSaveMenu({ locale, disabled, formatsDisabled, snapshot, onPrin
         download(file.blob, file.name);
       });
     }}>{t("savePdf")}</button>
-    <p>{t(window.wonboardDesktopPdf ? "savePdfHint" : "saveWebPdfHint")}</p>
+    <p>{t(window.wonboardDesktopPdf ? "savePdfHint" : "saveWebPdfHint")}</p></>}
     <button disabled={formatsOff} onClick={() => { onPrint(); onClose(); }}>{t("print")}</button>
-    <p>{t("printHint")}</p>
+    <p>{t(pdfUnavailable ? "extensionPrintPdfHint" : "printHint")}</p>
     <button disabled={formatsOff} onClick={() => {
       const draft = snapshot();
       if (draft) void run(async () => {

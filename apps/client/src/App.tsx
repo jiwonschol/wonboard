@@ -45,15 +45,18 @@ export default function App({
   onLogout,
   storageMode = "local",
   onOpenWide,
+  initialDocumentId,
 }: {
   onLogout: () => Promise<boolean>;
   storageMode?: StorageMode;
-  /** Extension side panel only: reopen the editor in a full browser tab. */
-  onOpenWide?: () => void;
+  /** Extension side panel only: reopen the editor on this document in a full browser tab. */
+  onOpenWide?: (documentId: string) => void;
+  /** Document to open first instead of the newest one. */
+  initialDocumentId?: string;
 }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const t = translator(locale);
-  const writer = useDrafts(locale, storageMode);
+  const writer = useDrafts(locale, storageMode, initialDocumentId);
   const writerState = useRef(writer); writerState.current = writer;
   const [publication, setPublication] = useState(false);
   const [editor, setEditor] = useState<EditorHandle | null>(null);
@@ -438,7 +441,11 @@ export default function App({
           {t("newDocument")}
         </button>
         <span className="app-spacer" />
-        {onOpenWide && <button onClick={onOpenWide}>{t("openWide")}</button>}
+        {onOpenWide && <button disabled={busy} onClick={async () => {
+          // Save first so the new tab reads the same text the panel shows.
+          if (!writer.readOnly) await writer.save();
+          onOpenWide(draft.document.documentId);
+        }}>{t("openWide")}</button>}
         <span className="local-mode">{t(storageMode === "desktop" ? "deviceStorage" : storageMode === "sites" ? "sitesStorage" : "noCloud")}</span>
         <select
           aria-label={t("language")}
@@ -756,7 +763,7 @@ export default function App({
           <button onClick={() => setOptions(false)}>{t("close")}</button>
         </div>
       ) : null}
-      {pcSave ? <PcSaveMenu locale={locale} disabled={busy} formatsDisabled={writer.readOnly} snapshot={writer.snapshot}
+      {pcSave ? <PcSaveMenu locale={locale} disabled={busy} pdfUnavailable={storageMode === "extension"} formatsDisabled={writer.readOnly} snapshot={writer.snapshot}
         onPrint={() => { const snapshot = writer.snapshot(); if (snapshot) setPrinting({ key: Date.now(), draft: snapshot }); }} onBackup={() => void (writer.readOnly ? recoveryBackup() : backup())}
         onDesktopPdf={() => { const snapshot = writer.snapshot(); if (snapshot) setPrinting({ key: Date.now(), draft: snapshot, pdf: true }); }}
         onBackupAll={() => void backupAll()} onNotice={setNotice} onError={report} onClose={() => setPcSave(false)} /> : null}

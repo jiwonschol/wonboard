@@ -28,7 +28,8 @@ export const selectionAccess = (
       ? { readOnly: true, error: validationError }
       : { readOnly: false, error: "" };
 
-export function useDrafts(locale: Locale, storageMode: StorageMode = "local") {
+/** initialDocumentId: open this document first instead of the newest one (the extension's wide tab). */
+export function useDrafts(locale: Locale, storageMode: StorageMode = "local", initialDocumentId?: string) {
   const localeRef = useRef(locale);
   localeRef.current = locale;
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -187,7 +188,9 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local") {
         if (!active) return;
         // A broken newest draft must not hide the healthy library entries.
         publishList(drafts);
-        const candidate = latestActiveDraft(drafts, localeRef.current);
+        const requested = initialDocumentId === undefined ? undefined
+          : drafts.find(d => d.document.documentId === initialDocumentId && d.document.trashedAt === undefined);
+        const candidate = requested ?? latestActiveDraft(drafts, localeRef.current);
         const first = candidate.document.revision > 0 ? await value.load(candidate) : candidate;
         const copies = storageMode === "sites" ? await listRecovery().catch(() => []) : [];
         if (!active) return;
