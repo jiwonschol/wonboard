@@ -26,7 +26,7 @@ Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 
 
 원보드는 자신의 ChatGPT 사이트(Sites)에 설치해 글과 사진을 보관합니다. **원보드는 무료이고 가입이 없습니다.** 로그인은 ChatGPT 로그인 하나입니다.
 
-1. [설치 마법사](https://jiwonschol.github.io/wonboard/install.html)를 엽니다. 단계마다 할 일과 확인할 화면을 보여 주고, 2단계에서 설치 문장을 복사합니다. 마법사 없이 하려면 [설치 문장](docs/install/install-prompt.txt)을 통째로 복사합니다.
+1. [설치 마법사](https://jiwonschol.github.io/wonboard/install.html)를 엽니다. 단계마다 할 일과 확인할 화면을 보여 주고, 3단계에서 설치 문장을 복사합니다. 마법사 없이 하려면 [설치 문장](docs/install/install-prompt.txt)을 통째로 복사합니다.
 2. ChatGPT 화면 위쪽에서 **Work**를 고르고(처음 열면 Chat이 골라져 있고, Chat에는 Sites가 없습니다) 입력창에 설치 문장을 붙여넣어 보냅니다. 그러면 ChatGPT가 설치 문장에 적힌 버전(태그)의 코드를 가져와 내 사이트에 배포합니다. 같은 설치 문장으로 설치한 사람은 같은 버전을 받습니다.
 3. 배포가 끝나면 열리는 사이트 미리보기 화면(없으면 사이트 주소를 새 탭에서 열고 사이트를 만든 계정으로 로그인)에서 원보드의 안내를 확인합니다. 새 사이트를 처음 연 로그인 계정이 소유자가 되고, 안내를 확인하면 글쓰기 공간이 열립니다.
 4. 각 단계에서 보게 될 화면, 막혔을 때 할 일, 그만 쓰는 방법은 [단계별 설치 안내](docs/install/README.md)에 있습니다.
@@ -39,9 +39,21 @@ Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 
 
 ### 내 글과 공개 사진
 
-원보드의 글 목록·초안·원본 사진은 소유자 계정으로 접근을 제한합니다. 「공유하기」에서 공개를 확인한 게시용 사진만 외부 주소로 제공하며, 주소를 아는 사람은 보거나 복사할 수 있습니다. 계정의 Sites 한도에 닿으면 공개 사진이 표시되지 않을 수 있으므로 별도 ZIP 백업을 보관하세요.
+원보드의 글 목록·초안·원본 사진은 소유자 계정으로 접근을 제한합니다. 「공유하기」에서 공개를 확인한 게시용 사진만 외부 주소로 제공하며, 주소를 아는 사람은 보거나 복사할 수 있습니다. 공개 사진은 내 ChatGPT 요금제의 Sites 사용량을 쓰니 아래 [게시판 사진과 ChatGPT 요금](#게시판-사진과-chatgpt-요금)을 먼저 읽으세요. Sites는 베타이므로 별도 ZIP 백업을 보관하세요.
 
 **워크스페이스 편집자로 초대한 사람은 Site의 실제 DB와 초안을 읽을 수 있습니다.** 원보드의 소유자 검사는 플랫폼 편집자의 접근을 막지 않습니다. 신뢰할 수 있는 사람에게만 편집 권한을 주세요. [공동 편집 안내](https://learn.chatgpt.com/docs/sites?surface=app#collaborate-on-a-site)
+
+### 게시판 사진과 ChatGPT 요금
+
+원보드는 무료지만, 원보드가 설치되는 Sites는 내 ChatGPT 요금제의 사용량을 씁니다. 게시판에 붙인 사진은 독자가 열 때마다 이 사용량이 쌓입니다. Sites 호스팅은 2027년 1월 31일까지 무료이고, 2027년 2월 1일부터 월 기본 제공량을 넘는 사용량에 요금이 붙습니다. ([Sites 사용량과 비용](https://learn.chatgpt.com/ko-KR/docs/sites/usage-and-cost), 2026-12-02 확인)
+
+**1. 내 요금제가 주는 양.** Plus는 월 125크레딧, Pro는 월 375크레딧, Business는 좌석당 월 125크레딧입니다. Enterprise는 조직의 계약 크레딧에서 빠지고, Edu는 공식 안내에 양이 없으니 관리자에게 확인하세요. 이 양은 내 모든 사이트가 나눠 쓰고, 원보드 사이트는 글과 사진을 저장하므로 그중 매달 25크레딧을 먼저 씁니다.
+
+**2. 그 양이면 사진을 몇 번 열 수 있나.** 사진 한 장을 한 번 불러올 때마다 요청 1건이 쌓이고, 요청 10만 건에 15크레딧이 듭니다. 원보드의 25크레딧을 빼면 Plus는 사진 약 66만 번(사진 10장이 든 글을 약 6만 6천 번), Pro는 사진 약 233만 번(사진 10장 글을 약 23만 번)입니다. Business는 좌석 하나 기준으로 Plus와 같습니다. 같은 사람이 다시 열어도 다시 셀 수 있고, 다른 사이트가 쓰는 만큼 더 빨리 닿습니다. 2027년 1월부터 ChatGPT 앱에서 사이트 사용량을 볼 수 있을 예정입니다.
+
+**3. 넘으면 어떻게 되나: 아직 모릅니다.** 기본 제공량을 넘었을 때 사이트가 멈추는지, 가진 크레딧이나 카드로 결제되는지는 OpenAI가 아직 밝히지 않았습니다. 그러니 **크레딧 자동 충전을 끄고 쓰세요.** 자동 충전은 크레딧이 줄면 등록된 카드로 크레딧을 사는 기능이고, ChatGPT 설정의 Usage(사용량)에서 켜고 끕니다. 꼭 켜 두어야 한다면 월 최대 지출을 정하세요. ([크레딧 자동 충전 도움말](https://help.openai.com/en/articles/12642688))
+
+사진 공개를 거둬도 게시판 글에 남은 주소로 들어오는 요청은 계속 셀 수 있습니다. 요청을 확실히 멈추려면 게시판 글에서 사진을 지우거나 사이트를 내리세요.
 
 ### 소유자와 개인정보
 
@@ -107,7 +119,7 @@ Sites판, 데스크톱판, 개발자용 로컬 웹은 편집기·문서 형식·
 
 Wonboard is an open-source workspace for people who write thoughtful, image-rich posts and publish them to their communities. Write in a familiar editor, keep drafts together, and reduce repeated formatting and attachment work across forums.
 
-Wonboard is in beta (0.1.0-beta.4). It is free and will stay free, and it has no sign-up of its own. You install it on your own ChatGPT site (Sites), which requires a paid ChatGPT plan; during the beta there is no way to use Wonboard on a free plan. Wonboard restricts drafts and originals to the owner; invited workspace editors can read the live database. Images you confirm in Share receive public URLs for the HTML you paste into a community. Installation starts from the [introduction page](https://jiwonschol.github.io/wonboard/) and a Korean [step-by-step guide](docs/install/README.md). The first account to sign in on a newly installed site becomes its owner, so sign in yourself before widening access to the site. Installation has not yet been verified on an account other than the maintainer's.
+Wonboard is in beta (0.1.0-beta.4). It is free and will stay free, and it has no sign-up of its own. You install it on your own ChatGPT site (Sites), which requires a paid ChatGPT plan; during the beta there is no way to use Wonboard on a free plan. Wonboard restricts drafts and originals to the owner; invited workspace editors can read the live database. Images you confirm in Share receive public URLs for the HTML you paste into a community. **Each time a reader opens one of those photos, it uses your ChatGPT plan's Sites allowance.** Sites hosting is free until January 31, 2027; from February 1, 2027, usage above the monthly allowance is charged. Plus includes 125 credits a month (Pro 375, Business 125 per seat), shared by all your sites. A Wonboard site uses 25 of them for storage, and every photo load is one request (15 credits per 100,000 requests), so on Plus a post with 10 photos can be opened about 66,000 times. OpenAI hasn't said what happens when you go over, so turn off credit auto-reload in ChatGPT's Settings > Usage, or set a monthly maximum ([Sites usage and cost](https://learn.chatgpt.com/docs/sites/usage-and-cost), checked December 2, 2026). Installation starts from the [introduction page](https://jiwonschol.github.io/wonboard/) and a Korean [step-by-step guide](docs/install/README.md). The first account to sign in on a newly installed site becomes its owner, so sign in yourself before widening access to the site. Installation has not yet been verified on an account other than the maintainer's.
 
 The desktop edition is a companion for ChatGPT subscribers who need a desktop app. It stores writing on the computer without sign-in and has no sharing. No installer is distributed during the beta, so you [build it yourself](docs/desktop.md); it has been checked by hand once on an Apple Silicon Mac, and Windows is excluded from the beta because it has never been checked on a real device. Documents move between the desktop edition and the Sites edition through ZIP backup and restore; there is no automatic synchronization. Where data is stored and what leaves is described in the [privacy and storage guide](https://jiwonschol.github.io/wonboard/privacy.html#english). Permanent hosting and identical rendering across all communities are not guaranteed.
 

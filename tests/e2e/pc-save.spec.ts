@@ -17,7 +17,7 @@ test("all-document backup stays reachable in Korean and English on narrow and de
   for (const width of [320, 948]) {
     await page.setViewportSize({ width, height: 815 });
     for (const locale of ["ko", "en"]) {
-      await page.locator(".admin-bar select").selectOption(locale);
+      await page.locator(".app-bar select").selectOption(locale);
       await page.getByRole("button", { name: locale === "ko" ? "PC 저장" : "Save to PC", exact: true }).click();
       const menu = page.locator(".pc-save-menu");
       const action = menu.getByRole("button", { name: locale === "ko" ? "모든 글 백업 (.zip)" : "Back up all documents (.zip)", exact: true });
@@ -128,7 +128,7 @@ test("Print prints only the writing, with its fonts and photos, and keeps blocks
 
   // 인쇄할 때는 본문만 남는다.
   await page.emulateMedia({ media: "print" });
-  for (const chrome of [".admin-bar", ".topbar", ".writing-library", ".wb-editing-area", ".statusbar"])
+  for (const chrome of [".app-bar", ".topbar", ".writing-library", ".wb-editing-area", ".statusbar"])
     await expect(page.locator(chrome)).toBeHidden();
   await expect(page.locator(".print-root .document-title")).toBeVisible();
   await expect(page.locator(".print-root img")).toHaveCount(photos);

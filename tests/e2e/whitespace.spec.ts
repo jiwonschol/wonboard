@@ -30,7 +30,7 @@ test("whitespace review preserves words, supports cancel, undo, and reload", asy
   await expect(review.getByRole("button", { name: "Apply", exact: true })).toBeDisabled();
   await review.getByRole("button", { name: "Close", exact: true }).click();
   for (const locale of ["ko", "en"] as const) for (const width of [1440, 390]) {
-    await page.locator(".admin-bar select").selectOption(locale);
+    await page.locator(".app-bar select").selectOption(locale);
     await page.setViewportSize({ width, height: 900 });
     if (width === 390 && await page.locator(".writing-library").count())
       await page.locator(".writing-library > header .icon-button").last().click();

@@ -77,7 +77,7 @@ for (const [name, text] of [["설치 문장", prompt], ["설치 안내", guide],
   for (const [, phrase] of text.matchAll(/“([^”]+)”/g))
     if (!korean.includes(phrase)) problems.push(`${name}의 화면 문구 “${phrase}”가 packages/locales에 없습니다.`);
 
-// 설치 문장은 설치 마법사(install.html)의 2단계에서 복사한다.
+// 설치 문장은 설치 마법사(install.html)의 3단계에서 복사한다.
 const slot = "<!--INSTALL_PROMPT-->";
 if (wizard.split(slot).length !== 2) problems.push("site/install.html에 설치 문장 자리가 정확히 하나 있어야 합니다.");
 if (page.includes(slot)) problems.push("설치 문장 자리는 site/install.html에만 둡니다.");
@@ -135,6 +135,7 @@ const out = new URL("site/dist/", root);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const name of ["style.css", "install-wizard.js"]) cpSync(new URL(`site/${name}`, root), new URL(name, out));
+cpSync(new URL("apps/client/src/assets/icons/icon-32.png", root), new URL("icon-32.png", out));
 mkdirSync(new URL("install/", out));
 for (const shot of shots) cpSync(new URL(`site/${shot}`, root), new URL(shot, out));
 writeFileSync(new URL("index.html", out), page.replaceAll(tagSlot, tag));

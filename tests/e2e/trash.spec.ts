@@ -57,7 +57,7 @@ test("a stale tab cannot bring a trashed document back", async ({ page, context 
 });
 test("trashing the current document selects the next draft then an empty draft", async ({ page }) => {
   await page.goto("/"); await write(page, "First draft");
-  await page.locator(".admin-bar").getByRole("button", { name: "New" }).click();
+  await page.locator(".app-bar").getByRole("button", { name: "New" }).click();
   await write(page, "Second draft"); await trash(page);
   await expect(page.getByRole("textbox", { name: "Add title" })).toHaveValue("First draft");
   await trash(page);

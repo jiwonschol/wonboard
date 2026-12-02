@@ -4,12 +4,12 @@
     "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu,
     Cantarell, "Helvetica Neue", sans-serif;
   --wb-border: #ddd;
-  --wb-ink: #1e1e1e;
-  --wb-accent: #4f46e5;
+  --wb-ink: #102a2a;
+  --wb-accent: #0b7a75;
   --wb-paper: #fff;
   --muted: #626267;
   --panel: #f7f7f8;
-  --action: #3858e9;
+  --action: var(--wb-accent);
   color-scheme: light;
 }
 * {

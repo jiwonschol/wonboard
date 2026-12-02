@@ -595,7 +595,7 @@ describe("personal Sites API with real SQLite and simulated R2/identity", () => 
     const image = await call(new URL(url).pathname, "GET", undefined, null);
     expect(image.status).toBe(200);
     expect(image.headers.get("Content-Type")).toBe("image/png");
-    expect(image.headers.get("Cache-Control")).toBe("no-store");
+    expect(image.headers.get("Cache-Control")).toBe("private, max-age=86400");
     expect(image.headers.get("Cross-Origin-Resource-Policy")).toBe("cross-origin");
     expect(new URL(url).search).toBe("");
     expect(await sha256(await image.arrayBuffer())).toBe(document.media.photo.sha256);

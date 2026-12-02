@@ -144,7 +144,7 @@ for (const locale of ["en", "ko"] as const) for (const width of [1440, 390]) tes
   await page.getByRole("tab", { name: "Attachments 0", exact: true }).click();
   await page.locator(".attachments-panel").getByRole("button", { name: "File library", exact: true }).click();
   const panel = page.getByRole("dialog", { name: "File library", exact: true });
-  await page.locator(".admin-bar select").selectOption(locale);
+  await page.locator(".app-bar select").selectOption(locale);
   await page.setViewportSize({ width, height: 900 });
   const localizedPanel = page.getByRole("dialog", { name: locale === "en" ? "File library" : "파일 보관함", exact: true });
   for (const file of files) await localizedPanel.getByRole("checkbox", { name: file.filename, exact: true }).check();
@@ -166,7 +166,7 @@ for (const locale of ["en","ko"] as const) for (const width of [1440,390]) test(
   const draft=newDraft("en"); draft.document.title="Recoverable writing";
   await request.put(`/api/documents/${draft.document.documentId}`,{headers:owner,data:{...draft.document,trashedAt:new Date().toISOString()}});
   await page.setViewportSize({width:1440,height:900});await page.goto("/");
-  await page.locator(".admin-bar select").selectOption(locale);await page.setViewportSize({width,height:900});
+  await page.locator(".app-bar select").selectOption(locale);await page.setViewportSize({width,height:900});
   const sidebar=page.locator(".writing-library");
   await sidebar.locator("footer").getByRole("button",{name:locale==="en"?/^Trash/:/^휴지통/}).click();
   await expect(sidebar.locator(".trash-row")).toContainText("Recoverable writing");

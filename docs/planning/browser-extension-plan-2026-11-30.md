@@ -195,6 +195,7 @@ Google Chrome, Whale, Safari, Xcode가 설치돼 있다. Xcode에는 `safari-web
 ### 지원이 정할 것
 
 1. **역방향 이미지 검색과 상표 검색 (C 제출 전):** 아이콘 원본을 Google 렌즈와 KIPRIS 도형 검색에 올려 비슷한 상표가 없는지 확인할지 정한다. "Wonboard"는 검색에서 이사회 운영 소프트웨어 OnBoard와 섞여 나오므로, KIPRIS에서 "원보드/Wonboard"를 소프트웨어 분류(9·42류)로 함께 검색하기를 권한다.
+2. **UI 서체:** A1에서 고른 IBM Plex Sans KR을 쓰려면 글꼴 패키지(`@fontsource/ibm-plex-sans-kr`)를 새로 더해야 한다. 한글 글꼴이라 확장 꾸러미 크기도 늘어난다. 더할지, 지금의 Pretendard를 유지할지 정한다. 정하기 전까지는 Pretendard를 쓴다.
 
 ## 7. 후속 (이 계획 밖)
 
@@ -204,6 +205,25 @@ Google Chrome, Whale, Safari, Xcode가 설치돼 있다. Xcode에는 `safari-web
 ## 8. 기준선과 진행 기록
 
 (실행 세션이 채운다. 날짜, 브랜치, 마지막 커밋, 시험 통과 개수, 각 게이트 결과)
+
+### 기준선 (2026-12-02, main `1e50b19`)
+
+- `test`: vitest 286건 통과, 노드 단위 시험 720건 통과.
+- `typecheck`: 통과.
+- `test:e2e`(이 맥, 크로미움·Firefox·WebKit 651건): 633건 통과, 16건 실패, 2건 건너뜀. 실패 16건은 모두 `tests/e2e/history.spec.ts`(PR #87의 실행 취소 위치 시험)이고 세 브라우저에서 같은 줄(31·81~83행)에서 실패했다. main의 CI e2e는 통과하므로 이 맥에서만 나는 실패로 본다. 원인은 조사하지 않았다.
+
+### A2·A3 (2026-12-02, 브랜치 `claude/remove-wordpress-look`)
+
+- 게이트 A①: `3858e9|admin-bar|Georgia`를 `apps packages site`에서 찾으면 0건.
+- 게이트 A②: 앱 상단과 로그인 화면 두 곳의 원 안 세리프 W를 새 아이콘으로 바꿨다.
+- 게이트 A③: `apps/client/src/assets/icons/icon-{16,32,48,128,1024}.png`는 모두 `docs/design/app-icon-source.png`를 `sips`로 줄인 것이고 투명 영역이 없다. favicon은 앱 `index.html`(16·32px)과 소개 사이트 세 쪽(32px, `build:site`가 복사)에 달았다.
+- 게이트 A④: 바꾸기 전후 화면 1440px·390px, ko·en 8장을 PR 본문에 붙였다.
+- 게이트 A⑤: 바꾸기 전 코드로 Manrope 문단과 사진(900×600)이 든 글의 ZIP 백업을 받고, 바꾼 코드에서 열어 Manrope로 그려지는 것과 사진 원본 크기를 확인했다.
+- 막대 높이를 32px에서 48px로 올려 ⋮ 메뉴 위치를 16px 내렸다. 메뉴와 도구 줄의 겹침(8px)은 이전과 같다.
+- UI 서체는 바꾸지 않았다. §6의 IBM Plex Sans KR은 저장소에 없어서 새 글꼴 패키지를 더해야 하는데, A2 금지선(새 외부 패키지 금지)에 걸린다. 지금은 Pretendard를 그대로 쓴다.
+- `test:sites`(새 코드): 111건 통과.
+- `test`: vitest 286건, 노드 단위 시험 720건 통과(기준선과 같음). `typecheck` 통과.
+- `test:e2e`(새 코드): 633건 통과, 16건 실패, 2건 건너뜀. 실패 16건은 기준선과 같은 `history.spec.ts`의 같은 16건이다. 통과 개수가 기준선과 같으므로 기준선 게이트를 통과했다.
 
 ---
 
