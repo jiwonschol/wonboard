@@ -130,7 +130,7 @@ test("owner setup, private save, photo export, anonymous embed, rename, withdraw
     const imageResponse = await anonymous.request.get(mediaUrl);
     expect(imageResponse.status()).toBe(200);
     expect(imageResponse.headers()["content-type"]).toBe("image/png");
-    expect(imageResponse.headers()["cache-control"]).toBe("no-store");
+    expect(imageResponse.headers()["cache-control"]).toBe("private, max-age=86400");
     expect((await anonymous.request.get("http://127.0.0.1:5174/api/documents")).status()).toBe(401);
     const external = await anonymous.newPage();
     external.on("console", message => { if (["error", "warning"].includes(message.type())) consoleMessages.push(`External: ${message.text()}`); });

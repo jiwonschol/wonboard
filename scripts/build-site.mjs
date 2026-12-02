@@ -77,7 +77,7 @@ for (const [name, text] of [["설치 문장", prompt], ["설치 안내", guide],
   for (const [, phrase] of text.matchAll(/“([^”]+)”/g))
     if (!korean.includes(phrase)) problems.push(`${name}의 화면 문구 “${phrase}”가 packages/locales에 없습니다.`);
 
-// 설치 문장은 설치 마법사(install.html)의 2단계에서 복사한다.
+// 설치 문장은 설치 마법사(install.html)의 3단계에서 복사한다.
 const slot = "<!--INSTALL_PROMPT-->";
 if (wizard.split(slot).length !== 2) problems.push("site/install.html에 설치 문장 자리가 정확히 하나 있어야 합니다.");
 if (page.includes(slot)) problems.push("설치 문장 자리는 site/install.html에만 둡니다.");

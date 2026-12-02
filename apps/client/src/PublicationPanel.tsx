@@ -103,6 +103,7 @@ export function PublicationPanel({ locale, documentId, save, snapshot, canPublis
     onCancel={event => { event.preventDefault(); if (!working) onClose(); }}>
     <header><h2 id="publication-title">{t("share")}</h2><button disabled={working} onClick={onClose}>{t("close")}</button></header>
     <p>{t("publishNotice")}</p>
+    <p>{t("publishCostNotice")}</p>
     <label className="sites-consent"><input type="checkbox" checked={accepted} disabled={working} onChange={e => setAccepted(e.target.checked)} />{t("publishAccept")}</label>
     {hasTables ? <label className="sites-consent"><input type="checkbox" checked={tablesAsImages} disabled={working}
       onChange={e => setTablesAsImages(e.target.checked)} />{t("tablesAsImages")}</label> : null}
