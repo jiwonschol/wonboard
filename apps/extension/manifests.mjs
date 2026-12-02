@@ -53,7 +53,8 @@ export function extensionManifest(target, version) {
   if (target === "safari") return {
     ...base,
     action: { default_title: "__MSG_openTitle__", default_icon: toolbarIcons },
-    background: { scripts: ["background.js"] },
+    // iOS·iPadOS Safari는 항상 떠 있는 배경 페이지를 지원하지 않는다(포장 도구 경고). 크롬처럼 서비스 워커로 둔다.
+    background: { service_worker: "background.js" },
   };
   throw new Error(`Unknown extension target: ${target}`);
 }
