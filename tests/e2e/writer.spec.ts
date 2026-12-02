@@ -157,3 +157,27 @@ test("small viewport has no horizontal overflow and inspector can be closed", as
   ).toBe(true);
   await expect(page.getByRole("status").last()).toHaveText("Saved locally");
 });
+
+test("full-screen preview is left from the same top-right corner it was opened from, or with Escape", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Add title" }).fill("미리보기에서 나오기");
+  const open = page.getByRole("button", { name: "Preview", exact: true });
+  const opener = (await open.boundingBox())!;
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "Preview" });
+  const exit = dialog.getByRole("button", { name: "Back to editing", exact: true });
+  await expect(exit).toBeFocused();
+  const box = (await exit.boundingBox())!;
+  const width = page.viewportSize()!.width;
+  expect(box.x).toBeGreaterThan(width / 2);
+  expect(opener.x).toBeGreaterThan(width / 2);
+  expect(box.y).toBeLessThan(80);
+  await exit.click();
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeFocused();
+  await open.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeFocused();
+});

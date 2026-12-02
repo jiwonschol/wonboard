@@ -109,6 +109,17 @@ export default function App({
     () => window.matchMedia("(min-width: 900px)").matches,
   );
   const [preview, setPreview] = useState(false);
+  const previewTrigger = useRef<HTMLButtonElement>(null);
+  const previewExit = useRef<HTMLButtonElement>(null);
+  // 전체화면 보기는 Esc로도 나온다. 열면 나오기 단추에, 닫으면 들어온 미리보기 단추에 초점을 둔다.
+  useEffect(() => {
+    if (!preview) return;
+    previewExit.current?.focus();
+    const trigger = previewTrigger.current;
+    const leave = (event: KeyboardEvent) => { if (event.key === "Escape") setPreview(false); };
+    window.addEventListener("keydown", leave);
+    return () => { window.removeEventListener("keydown", leave); trigger?.focus(); };
+  }, [preview]);
   const [localBusy, setBusy] = useState(false);
   const busy = localBusy || writer.mutating;
   const [trashDialog, setTrashDialog] = useState<{ action: "move" | "remove" | "empty"; value?: Draft; count: number } | null>(null);
@@ -577,6 +588,7 @@ export default function App({
             {t("save")}
           </button>
           <button
+            ref={previewTrigger}
             className="icon-button"
             aria-label={t("preview")}
             disabled={writer.readOnly}
@@ -851,7 +863,6 @@ export default function App({
           aria-label={t("preview")}
         >
           <header>
-            <button onClick={() => setPreview(false)}>{t("back")}</button>
             <span>
               {t("characters", {
                 count: characterCount(
@@ -860,6 +871,8 @@ export default function App({
                 ),
               })}
             </span>
+            {/* 들어온 미리보기 단추와 같은 오른쪽 위에 둔다. */}
+            <button ref={previewExit} aria-keyshortcuts="Escape" title="Esc" onClick={() => setPreview(false)}>{t("backToEditing")}</button>
           </header>
           <DocumentPreview document={draft.document} mediaUrls={urls} />
         </div>
