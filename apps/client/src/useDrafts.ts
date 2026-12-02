@@ -495,6 +495,8 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local", in
       return failures;
     });
   }
+  /** Saves until edits made while saving are stored too (before handing the document to another view). */
+  const saveCurrent = () => saveUntilCurrent(save, () => savedChange.current === change.current);
   return {
     clockNow,
     draft,
@@ -509,6 +511,7 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local", in
     error: error || clockError,
     readOnly,
     save,
+    saveCurrent,
     update,
     create,
     activate,
