@@ -2,7 +2,9 @@ import { withoutUnusedMedia, validateDocument, sha256, type Draft } from "@wonbo
 import { loadDrafts, loadDraft, openStorage, saveDraft, removeDraft, StorageConflict } from "./storage";
 import { openDesktopRepository } from "./desktopRepository";
 
-export type StorageMode = "local" | "sites" | "desktop";
+// "extension" keeps the same IndexedDB storage as "local"; only the shell differs
+// (no login server, no logout, extension-specific storage wording).
+export type StorageMode = "local" | "sites" | "desktop" | "extension";
 export type DraftRepository = {
   list(): Promise<Draft[]>;
   load(draft: Draft): Promise<Draft>;
@@ -24,7 +26,7 @@ export async function sitesRequest(path: string, init: RequestInit = {}) {
 }
 export async function openDraftRepository(mode: StorageMode, onBlocked: () => void, onDisconnected?: () => void): Promise<DraftRepository> {
   if (mode === "desktop") return openDesktopRepository();
-  if (mode === "local") {
+  if (mode === "local" || mode === "extension") {
     const db = await openStorage(undefined, onBlocked, onDisconnected);
     return { list: () => loadDrafts(db, true), load: async draft => draft.document.revision === 0 ? draft : loadDraft(db, draft.document.documentId),
       save: (draft, revision) => saveDraft(db, draft, revision),

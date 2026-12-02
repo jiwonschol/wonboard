@@ -28,7 +28,8 @@ export const selectionAccess = (
       ? { readOnly: true, error: validationError }
       : { readOnly: false, error: "" };
 
-export function useDrafts(locale: Locale, storageMode: StorageMode = "local") {
+/** initialDocumentId: open this document first instead of the newest one (the extension's wide tab). */
+export function useDrafts(locale: Locale, storageMode: StorageMode = "local", initialDocumentId?: string) {
   const localeRef = useRef(locale);
   localeRef.current = locale;
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -187,7 +188,10 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local") {
         if (!active) return;
         // A broken newest draft must not hide the healthy library entries.
         publishList(drafts);
-        const candidate = latestActiveDraft(drafts, localeRef.current);
+        // A requested document that was never saved (an untouched new draft) opens as a new
+        // draft, not as some other document.
+        const candidate = initialDocumentId === undefined ? latestActiveDraft(drafts, localeRef.current)
+          : drafts.find(d => d.document.documentId === initialDocumentId && d.document.trashedAt === undefined) ?? newDraft(locale);
         const first = candidate.document.revision > 0 ? await value.load(candidate) : candidate;
         const copies = storageMode === "sites" ? await listRecovery().catch(() => []) : [];
         if (!active) return;
@@ -491,6 +495,8 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local") {
       return failures;
     });
   }
+  /** Saves until edits made while saving are stored too (before handing the document to another view). */
+  const saveCurrent = () => saveUntilCurrent(save, () => savedChange.current === change.current);
   return {
     clockNow,
     draft,
@@ -505,6 +511,7 @@ export function useDrafts(locale: Locale, storageMode: StorageMode = "local") {
     error: error || clockError,
     readOnly,
     save,
+    saveCurrent,
     update,
     create,
     activate,

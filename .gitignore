@@ -147,3 +147,6 @@ vite.config.ts.timestamp-*
 # Playwright test artifacts
 test-results
 playwright-report
+
+# Browser extension build output (scripts/build-extension.mjs)
+dist-extension/
