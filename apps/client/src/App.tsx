@@ -780,6 +780,8 @@ export default function App({
       </footer>
       {options ? (
         <div className="options-menu" role="dialog" aria-label={t("options")}>
+          {/* 좁은 창에서는 「내 글」 목록이 접혀 그 안의 파일 보관함 단추가 안 보이므로 여기에도 둔다. */}
+          {fileLibrary && <button disabled={busy} onClick={() => { setOptions(false); openFiles(false); }}>{t("fileLibrary")}</button>}
           <button disabled={busy || !canTrash} onClick={() => void requestTrash("move", draft)}>{t("moveToTrash")}</button>
           <button disabled={busy} onClick={() => restoreInput.current?.click()}>
             {t("restore")}

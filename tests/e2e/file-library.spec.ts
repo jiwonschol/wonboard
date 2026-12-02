@@ -105,3 +105,19 @@ test("cancelling file selection preserves text, cursor and saved state", async (
   await page.keyboard.type("middle ");
   await expect(body).toHaveText("left middle right");
 });
+
+test("in a narrow window the options menu still opens the file library", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 860 });
+  await page.goto("/");
+  await expect(page.getByRole("textbox", { name: "Add title" })).toBeVisible();
+  // 900px보다 좁으면 「내 글」 목록이 접혀 그 안의 파일 보관함 단추가 보이지 않는다.
+  await expect(page.locator(".writing-library")).toHaveCount(0);
+  for (let round = 0; round < 2; round++) {
+    await page.getByRole("button", { name: "Options", exact: true }).click();
+    await page.getByRole("dialog", { name: "Options" }).getByRole("button", { name: "File library", exact: true }).click();
+    const panel = page.locator(".file-library-panel");
+    await expect(panel).toBeVisible();
+    await panel.locator("header").getByRole("button", { name: "Close", exact: true }).click();
+    await expect(panel).toHaveCount(0);
+  }
+});
