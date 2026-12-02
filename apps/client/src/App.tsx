@@ -441,11 +441,13 @@ export default function App({
           {t("newDocument")}
         </button>
         <span className="app-spacer" />
-        {onOpenWide && <button disabled={busy} onClick={async () => {
+        {/* A read-only draft (a save conflict or an unsupported document) keeps its visible
+            copy only in this panel, so it cannot be handed to a new tab. */}
+        {onOpenWide && <button disabled={busy || writer.readOnly} onClick={async () => {
           // Save first so the new tab reads the same text the panel shows. If saving
           // fails (for example another tab changed it), stay here with the visible text.
           // saveCurrent also stores edits typed while the save was running.
-          if (!writer.readOnly && !(await writer.saveCurrent())) return;
+          if (!(await writer.saveCurrent())) return;
           onOpenWide(draft.document.documentId);
         }}>{t("openWide")}</button>}
         <span className="local-mode">{t(storageMode === "desktop" ? "deviceStorage" : storageMode === "sites" ? "sitesStorage" : "noCloud")}</span>
