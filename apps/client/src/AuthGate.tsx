@@ -4,6 +4,7 @@ import type { Locale } from "@wonboard/document";
 import App from "./App";
 import { initialLocale } from "./locale";
 import { AboutLinks } from "./AboutLinks";
+import appIcon from "./assets/icons/icon-128.png";
 
 type Session = { authenticated: true; username: string; expiresAt: number };
 type AuthResponse = Session | { authenticated: false };
@@ -145,9 +146,7 @@ export default function AuthGate() {
       {!session && (
         <main className="auth-page">
           <section className="auth-card" aria-labelledby="login-title">
-            <div className="auth-wordmark" aria-hidden="true">
-              W
-            </div>
+            <img className="auth-mark" src={appIcon} alt="" width={44} height={44} />
             <h1 id="login-title">Wonboard</h1>
             <p>{t("loginIntro")}</p>
             {checking ? (

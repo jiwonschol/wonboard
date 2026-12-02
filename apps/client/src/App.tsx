@@ -39,6 +39,7 @@ import { openDesktopFileLibrary } from "./desktopFileLibrary";
 import { download } from "./pcSave";
 import { PcSaveMenu, PrintDocument } from "./PcSaveMenu";
 import { AboutLinks, appVersion } from "./AboutLinks";
+import appIcon from "./assets/icons/icon-48.png";
 
 export default function App({
   onLogout,
@@ -415,13 +416,13 @@ export default function App({
       <a className="skip-link" href="#document-canvas">
         {t("skip")}
       </a>
-      <div className="admin-bar">
+      <div className="app-bar">
         <button
-          className="wordmark"
+          className="app-mark"
           aria-label={t("documents")}
           onClick={() => setLibrary(true)}
         >
-          W
+          <img src={appIcon} alt="" width={24} height={24} />
         </button>
         <button onClick={() => setLibrary(true)}>Wonboard</button>
         <span className="beta-mark">{t("beta")}<span className="beta-version"> {appVersion}</span></span>
@@ -429,7 +430,7 @@ export default function App({
           <Icon name="plus" />
           {t("newDocument")}
         </button>
-        <span className="admin-spacer" />
+        <span className="app-spacer" />
         <span className="local-mode">{t(storageMode === "desktop" ? "deviceStorage" : storageMode === "sites" ? "sitesStorage" : "noCloud")}</span>
         <select
           aria-label={t("language")}
