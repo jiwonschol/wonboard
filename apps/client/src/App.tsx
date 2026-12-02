@@ -656,8 +656,9 @@ export default function App({
           <button disabled={busy} onClick={() => void writer.discardCopy(copy)}>{t("discardEdits")}</button>
         </div>;
       })}
-      {storedFiles !== null && <div className="notice" role="status">{t("filesStoredInLibrary", { count: storedFiles })}
-        <button onClick={() => { setStoredFiles(null); openFiles(false); }}>{t("openFileLibrary")}</button>
+      {storedFiles !== null && <div className="notice" role="status">
+        <span>{t("filesStoredInLibrary", { count: storedFiles })}{" "}
+          <button className="notice-action" onClick={() => { setStoredFiles(null); openFiles(false); }}>{t("openFileLibrary")}</button></span>
         <button aria-label={t("close")} onClick={() => setStoredFiles(null)}><Icon name="close" /></button>
       </div>}
       {trashUndo && <div className="notice" role="status">{t("trashMoved")}

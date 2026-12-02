@@ -184,9 +184,9 @@ test("side panel width offers a wide tab and keeps the format bar and photo widt
   await expect(blank.getByRole("textbox", { name: "Document body", exact: true })).toHaveText("");
 });
 
-test("a dropped photo goes into the post and another file into the file library, without replacing the extension page", async ({ context, extensionId }) => {
+test("a dropped photo goes into the post and another file into the file library, without replacing the extension page", async ({ extension: { context, id } }) => {
   const page = await context.newPage();
-  await page.goto(`chrome-extension://${extensionId}/index.html`);
+  await page.goto(`chrome-extension://${id}/index.html`);
   await page.getByRole("textbox", { name: "Add title" }).fill("끌어 놓은 사진");
   const prevented = await page.evaluate(async () => {
     const canvas = Object.assign(document.createElement("canvas"), { width: 40, height: 30 });
@@ -202,9 +202,9 @@ test("a dropped photo goes into the post and another file into the file library,
     return drop.defaultPrevented;
   });
   expect(prevented).toBe(true);
-  await expect(page).toHaveURL(`chrome-extension://${extensionId}/index.html`);
+  await expect(page).toHaveURL(`chrome-extension://${id}/index.html`);
   await expect(page.getByRole("textbox", { name: "Document body", exact: true }).locator("img")).toHaveCount(1);
-  await expect(page.getByRole("status").filter({ hasText: "Added 1 files to the file library." })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Files added to the file library: 1." })).toBeVisible();
   await page.getByRole("button", { name: "Open file library", exact: true }).click();
   await expect(page.getByRole("dialog").getByText("memo.txt")).toBeVisible();
 });

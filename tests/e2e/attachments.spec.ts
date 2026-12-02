@@ -219,7 +219,7 @@ test("files dropped outside the body stay in Wonboard: the photo goes into the p
   });
   expect(prevented).toEqual({ over: true, drop: true });
   await expect(body.locator("img")).toHaveCount(1);
-  await expect(page.getByRole("status").filter({ hasText: "Added 1 files to the file library." })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Files added to the file library: 1." })).toBeVisible();
   await page.getByRole("button", { name: "Open file library", exact: true }).click();
   await expect(page.getByRole("dialog").getByText("memo.txt")).toBeVisible();
 });

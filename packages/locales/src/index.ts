@@ -37,7 +37,7 @@ export const en = {
   storageReasonPending: "Waiting for cleanup",
   cleanupResult: "Cleanup: {{deleted}} processed, {{failed}} failed; {{bytes}} MiB physically freed. Referenced files are kept.",
   fileLibrary: "File library",
-  filesStoredInLibrary: "Added {{count}} files to the file library. Only PNG and JPEG photos go into the post.",
+  filesStoredInLibrary: "Files added to the file library: {{count}}. Only PNG and JPEG photos go into the post.",
   openFileLibrary: "Open file library",
   fileLibraryEmpty: "No files yet.",
   fileSearchEmpty: "No matching files.",
