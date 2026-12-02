@@ -196,3 +196,27 @@ test("left document list switches saved drafts without losing titles or content;
   expect(sidebar!.x).toBeGreaterThanOrEqual(0);
   expect(sidebar!.x + sidebar!.width).toBeLessThanOrEqual(390);
 });
+
+test("a photo dropped outside the body is attached to the post instead of opening in the browser", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: "Add title" }).fill("끌어 놓은 사진");
+  const body = page.getByRole("textbox", { name: "Document body" });
+  await body.fill("본문");
+  // 제목칸 위에 사진 파일을 놓는다. 본문이 받지 않는 자리라 예전에는 브라우저가 파일을 열었다.
+  const prevented = await page.evaluate(async () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 40, height: 30 });
+    canvas.getContext("2d")!.fillRect(0, 0, 40, 30);
+    const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
+    const data = new DataTransfer();
+    data.items.add(new File([blob], "dropped.png", { type: "image/png" }));
+    const title = document.querySelector<HTMLElement>("[aria-label='Add title']")!;
+    const over = new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true });
+    title.dispatchEvent(over);
+    const drop = new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true });
+    title.dispatchEvent(drop);
+    return { over: over.defaultPrevented, drop: drop.defaultPrevented };
+  });
+  expect(prevented).toEqual({ over: true, drop: true });
+  await expect(body.locator("img")).toHaveCount(1);
+  await expect(page.getByRole("status").last()).toHaveText("Saved locally");
+});

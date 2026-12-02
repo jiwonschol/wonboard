@@ -183,3 +183,24 @@ test("side panel width offers a wide tab and keeps the format bar and photo widt
   await expect(blank.getByRole("textbox", { name: "Add title" })).toHaveValue("", { timeout: 20000 });
   await expect(blank.getByRole("textbox", { name: "Document body", exact: true })).toHaveText("");
 });
+
+test("a photo dropped on the title is attached to the post instead of replacing the extension page", async ({ context, extensionId }) => {
+  const page = await context.newPage();
+  await page.goto(`chrome-extension://${extensionId}/index.html`);
+  await page.getByRole("textbox", { name: "Add title" }).fill("끌어 놓은 사진");
+  const prevented = await page.evaluate(async () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 40, height: 30 });
+    canvas.getContext("2d")!.fillRect(0, 0, 40, 30);
+    const blob = await new Promise<Blob>(resolve => canvas.toBlob(value => resolve(value!), "image/png"));
+    const data = new DataTransfer();
+    data.items.add(new File([blob], "dropped.png", { type: "image/png" }));
+    const title = document.querySelector<HTMLElement>("[aria-label='Add title']")!;
+    const drop = new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true });
+    title.dispatchEvent(new DragEvent("dragover", { dataTransfer: data, bubbles: true, cancelable: true }));
+    title.dispatchEvent(drop);
+    return drop.defaultPrevented;
+  });
+  expect(prevented).toBe(true);
+  await expect(page).toHaveURL(`chrome-extension://${extensionId}/index.html`);
+  await expect(page.getByRole("textbox", { name: "Document body", exact: true }).locator("img")).toHaveCount(1);
+});

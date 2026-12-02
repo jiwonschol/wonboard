@@ -61,6 +61,30 @@ export default function App({
   const t = translator(locale);
   const writer = useDrafts(locale, storageMode, initialDocumentId);
   const writerState = useRef(writer); writerState.current = writer;
+  // 본문 밖(제목·여백·도구 막대)에 놓은 파일도 브라우저가 열지 않고 글에 넣는다. 본문과 첨부 패널은 스스로 받고
+  // 기본 동작을 막으므로, 여기서는 아무도 받지 않은 끌어놓기만 지금 커서 위치에 본문과 같은 방식으로 넣는다.
+  // Safari 확장 탭에서 파일을 그대로 열려다 Safari가 멈춘 일이 있어(2026-12-02) 기본 동작을 늘 막는다.
+  const dropFiles = useRef<(files: File[]) => void>(() => {});
+  useEffect(() => {
+    const carriesFiles = (event: DragEvent) => Array.from(event.dataTransfer?.types ?? []).includes("Files");
+    const over = (event: DragEvent) => {
+      if (!carriesFiles(event)) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+    };
+    const drop = (event: DragEvent) => {
+      if (!carriesFiles(event) || event.defaultPrevented) return;
+      event.preventDefault();
+      const files = Array.from(event.dataTransfer?.files ?? []);
+      if (files.length) dropFiles.current(files);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("drop", drop);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("drop", drop);
+    };
+  }, []);
   const [publication, setPublication] = useState(false);
   const [editor, setEditor] = useState<EditorHandle | null>(null);
   const [fileLibrary, setFileLibrary] = useState<FileLibrary | null>(null);
@@ -342,6 +366,9 @@ export default function App({
       setBusy(false);
     }
   }
+  dropFiles.current = (files) => {
+    if (editor && !writer.readOnly && !writer.recovery.length) void images(files, editor.state.selection.from, editor);
+  };
   async function storageInfo() {
     if (storageMode === "desktop") return;
     try {
