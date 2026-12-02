@@ -21,7 +21,7 @@ for (const width of [390, 1440]) for (const locale of ["ko", "en"] as const) {
       : { settings: "Settings", attachments: "Attachments", library: "File library", backup: "Back up library (.zip)", restore: "Import library backup", scope: "Back up all documents", unattached: "every library file outside the trash" };
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await page.locator(".admin-bar select").selectOption(locale);
+    await page.locator(".app-bar select").selectOption(locale);
     if (width > 900) await page.locator(".writing-library").getByRole("button", { name: text.library, exact: true }).click();
     else {
       await page.getByRole("button", { name: text.settings, exact: true }).click();

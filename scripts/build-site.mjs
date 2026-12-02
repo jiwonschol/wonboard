@@ -135,6 +135,7 @@ const out = new URL("site/dist/", root);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const name of ["style.css", "install-wizard.js"]) cpSync(new URL(`site/${name}`, root), new URL(name, out));
+cpSync(new URL("apps/client/src/assets/icons/icon-32.png", root), new URL("icon-32.png", out));
 mkdirSync(new URL("install/", out));
 for (const shot of shots) cpSync(new URL(`site/${shot}`, root), new URL(shot, out));
 writeFileSync(new URL("index.html", out), page.replaceAll(tagSlot, tag));

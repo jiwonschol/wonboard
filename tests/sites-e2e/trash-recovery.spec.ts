@@ -60,7 +60,7 @@ test("resume creates a fallback in the current interface language", async ({ pag
   const { id } = await seed(request), path = `/api/documents/${id}`;
   await page.goto("/");
   await expect(page.getByRole("textbox", { name: "Document body" })).toContainText("Saved original");
-  await page.locator(".admin-bar select").selectOption("ko");
+  await page.locator(".app-bar select").selectOption("ko");
   const stored = await (await request.get(path, { headers })).json();
   expect((await request.delete(path, { headers, data: { revision: stored.revision, deletionIntent: "manual" } })).status()).toBe(200);
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
@@ -248,7 +248,7 @@ test("trash rows and photo confirmation dialogs fit Korean and English at deskto
   for (const locale of ["ko", "en"] as const) for (const width of [1440, 390]) {
     const { id } = await seed(request, true);
     await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/");
-    await page.locator(".admin-bar select").selectOption(locale);
+    await page.locator(".app-bar select").selectOption(locale);
     await page.setViewportSize({ width, height: 900 });
     await move(page);
     const dialog = page.locator(".trash-dialog");

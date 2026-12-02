@@ -5,6 +5,7 @@ import App from "./App";
 import { initialLocale } from "./locale";
 import { sitesRequest } from "./draftRepository";
 import { AboutLinks, installGuideUrl } from "./AboutLinks";
+import appIcon from "./assets/icons/icon-128.png";
 
 type Session = { mode: "sites"; authenticated: boolean; owner: boolean;
   configured: boolean; username: string; setupRequired: boolean };
@@ -89,7 +90,7 @@ export default function SitesGate() {
       }} />
     </div>}
     {!ready && <main className="auth-page"><section className="auth-card sites-onboarding" aria-labelledby="sites-title">
-      <div className="auth-wordmark" aria-hidden="true">W</div>
+      <img className="auth-mark" src={appIcon} alt="" width={44} height={44} />
       <h1 id="sites-title">Wonboard</h1>
       <select aria-label={t("language")} value={locale} onChange={e => {
         const next = e.target.value as Locale;

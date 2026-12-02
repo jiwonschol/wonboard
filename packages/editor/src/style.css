@@ -3,8 +3,11 @@
     "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu,
     Cantarell, "Helvetica Neue", sans-serif;
   --wb-border: #ddd;
-  --wb-ink: #1e1e1e;
-  --wb-accent: #4f46e5;
+  --wb-ink: #102a2a;
+  --wb-accent: #0b7a75;
+  --wb-accent-strong: #0a4f4b;
+  --wb-accent-soft: #e6f2f1;
+  --wb-bar: #e6f2f1;
   --wb-paper: #fff;
 }
 .writing-font-notice {
@@ -13,7 +16,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 12px;
-  background: #f5f3ff;
+  background: var(--wb-accent-soft);
   border-radius: 6px;
   font-size: 13px;
   line-height: 1.6;
@@ -158,7 +161,7 @@
   position: absolute;
   right: 5%;
   top: 70px;
-  background: #1e1e1e;
+  background: var(--wb-ink);
   color: #fff;
   border: 0;
   border-radius: 2px;
@@ -263,7 +266,7 @@
   min-width: 58px;
 }
 .inspector-tabs [aria-selected="true"] {
-  border-bottom-color: #1e1e1e;
+  border-bottom-color: var(--wb-ink);
 }
 .wb-inspector fieldset {
   margin: 0;
@@ -342,7 +345,7 @@
   font-weight: 600;
 }
 .style-grid button.active {
-  background: #1e1e1e;
+  background: var(--wb-ink);
   color: white;
 }
 .property-button {
@@ -402,7 +405,7 @@
   padding: 0;
 }
 .font-sizes button[aria-pressed="true"] {
-  background: #1e1e1e;
+  background: var(--wb-ink);
   color: #fff;
 }
 .wb-inspector details {
@@ -465,7 +468,7 @@
   border: 0;
   border-radius: 2px;
   background: transparent;
-  color: #1e1e1e;
+  color: var(--wb-ink);
   cursor: pointer;
 }
 .icon-button:hover {
@@ -480,7 +483,7 @@
   color: #fff;
 }
 .icon-button.selected {
-  background: #1e1e1e;
+  background: var(--wb-ink);
   color: #fff;
 }
 .wb-editing-area button {
@@ -589,7 +592,7 @@
 }
 .writing-toolbar button { min-width: 30px; }
 .writing-toolbar button:hover, .writing-toolbar summary:hover, .writing-toolbar select:hover { background: #f3f3f3; }
-.writing-toolbar button[aria-pressed="true"] { background: #eeedff; color: #3730a3; }
+.writing-toolbar button[aria-pressed="true"] { background: var(--wb-accent-soft); color: var(--wb-accent-strong); }
 .writing-toolbar select { max-width: 100%; }
 .writing-font { width: 170px; }
 .writing-block { width: 100px; }
@@ -811,7 +814,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #4f46e522;
+  background: #0b7a7522;
   pointer-events: none;
 }
 .tiptap .find-match { background: #fff0a3; }
@@ -858,7 +861,7 @@
   display: grid;
   place-content: center;
 }
-.selection-menu button[aria-pressed="true"] { background: #eef; color: var(--wb-accent); }
+.selection-menu button[aria-pressed="true"] { background: var(--wb-accent-soft); color: var(--wb-accent); }
 .selection-menu button svg { width: 18px; height: 18px; }
 .selection-menu select { height: 32px; max-width: 110px; }
 .edit-menu {
