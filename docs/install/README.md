@@ -4,7 +4,7 @@
 
 원보드는 내 ChatGPT 사이트(Sites)에 직접 설치해서 쓰는 글쓰기 도구입니다. 설치는 [설치 문장](./install-prompt.txt)을 내 ChatGPT에 붙여넣는 것으로 시작하고, 그 뒤의 작업은 내 ChatGPT가 합니다. 이 문서는 각 단계에서 무엇을 보게 되는지, 막히면 무엇을 하면 되는지, 그만 쓰려면 어떻게 하는지를 설명합니다.
 
-빠르게 시작하려면 [설치 마법사](https://jiwonschol.github.io/wonboard/install.html)를 따라 하세요. 이 문서와 같은 순서로, 단계마다 할 일과 확인할 화면을 하나씩 보여 줍니다.
+빠르게 시작하려면 [설치 마법사](https://onsoonlabs.github.io/wonboard/install.html)를 따라 하세요. 이 문서와 같은 순서로, 단계마다 할 일과 확인할 화면을 하나씩 보여 줍니다.
 
 설치 문장은 원보드의 정해진 버전(태그)의 코드를 가져옵니다. 어느 버전인지는 소개 페이지의 설치 방법과 설치 문장의 「저장소」 줄에 적혀 있습니다. 같은 설치 문장으로 설치한 사람은 설치한 날과 관계없이 같은 원보드를 받습니다. 이미 설치한 사이트를 새 버전으로 바꾸려면 [새 버전으로 올리기](#새-버전으로-올리기)를 보세요.
 
@@ -68,7 +68,7 @@ Sites는 공개 베타입니다. 요금제, 지역, 사용 한도는 OpenAI가 �
 
 ### 1. 설치 문장 복사하기
 
-[설치 마법사](https://jiwonschol.github.io/wonboard/install.html) 3단계의 「설치 문장 복사」 버튼을 누르면 설치 문장이 클립보드에 복사됩니다. 버튼을 쓰지 않으려면 [install-prompt.txt](./install-prompt.txt)를 열어 내용 전체를 복사하세요.
+[설치 마법사](https://onsoonlabs.github.io/wonboard/install.html) 3단계의 「설치 문장 복사」 버튼을 누르면 설치 문장이 클립보드에 복사됩니다. 버튼을 쓰지 않으려면 [install-prompt.txt](./install-prompt.txt)를 열어 내용 전체를 복사하세요.
 
 막혔을 때: 복사가 되지 않으면 마법사의 「설치 문장 보기」를 펼쳐 글 전체를 직접 선택해 복사하세요.
 
@@ -172,7 +172,7 @@ ChatGPT가 원보드 저장소에서 설치 문장에 적힌 버전(태그)의 �
 - **사진 공개와 사이트 접근 범위는 따로입니다.** 원보드에서 사진을 공개로 등록해도, 사이트 접근 범위가 처음 상태 그대로면 다른 사람에게는 사진이 보이지 않습니다. 게시판에 붙인 사진이 남에게 보이게 하려면 Sites의 공유 설정에서 사이트 접근 범위를 넓혀야 합니다. 범위는 설치 5단계까지 끝나 내 계정이 소유자로 정해진 뒤에만 넓히세요. 범위를 넓혀도 글 목록·초안·원본 사진은 소유자 계정으로만 열립니다. 만든 사람의 사이트에서 로그인하지 않은 요청이 거절되는 것까지는 확인했고, 다른 실제 계정으로 로그인했을 때 막히는지는 아직 확인하지 못했습니다.
 - **ZIP 백업을 따로 보관하세요.** Sites는 베타이고 계정의 한도에 닿으면 공개 사진이 표시되지 않을 수 있습니다.
 - **편집자 초대는 신중하게.** 워크스페이스에서 사이트 편집자로 초대한 사람은 초안을 포함한 실제 데이터를 읽을 수 있습니다. [공동 편집 안내](https://learn.chatgpt.com/docs/sites?surface=app#collaborate-on-a-site)
-- **저장 위치와 밖으로 나가는 것**은 [개인정보·저장 안내](https://jiwonschol.github.io/wonboard/privacy.html)에 판별로 적혀 있습니다. 편집 화면의 「더 보기」에서도 열 수 있습니다.
+- **저장 위치와 밖으로 나가는 것**은 [개인정보·저장 안내](https://onsoonlabs.github.io/wonboard/privacy.html)에 판별로 적혀 있습니다. 편집 화면의 「더 보기」에서도 열 수 있습니다.
 - **새 버전으로 올리기**는 [새 버전으로 올리기](#새-버전으로-올리기)를 따르세요. 올리기 전에 「모든 글 백업」을 받고, 그 메뉴가 없는 버전에서는 글마다 ZIP 백업을 받습니다.
 
 ## 새 버전으로 올리기
@@ -183,7 +183,7 @@ ChatGPT가 원보드 저장소에서 설치 문장에 적힌 버전(태그)의 �
 
 ### 새 버전이 나왔는지 알기
 
-가장 최근 버전의 이름(태그, `v`로 시작합니다)은 [소개 페이지](https://jiwonschol.github.io/wonboard/)의 설치 방법에 나옵니다. 지금까지의 버전은 [태그 목록](https://github.com/jiwonschol/wonboard/tags)에서 볼 수 있습니다. 내 사이트의 버전은 원보드 화면 위쪽 막대와 「더 보기」에 나오는 버전 번호로 확인합니다. 설치 문장이 태그를 가리키게 된 뒤에 설치했다면, 두 번호가 같을 때 올릴 것이 없습니다.
+가장 최근 버전의 이름(태그, `v`로 시작합니다)은 [소개 페이지](https://onsoonlabs.github.io/wonboard/)의 설치 방법에 나옵니다. 지금까지의 버전은 [태그 목록](https://github.com/onsoonlabs/wonboard/tags)에서 볼 수 있습니다. 내 사이트의 버전은 원보드 화면 위쪽 막대와 「더 보기」에 나오는 버전 번호로 확인합니다. 설치 문장이 태그를 가리키게 된 뒤에 설치했다면, 두 번호가 같을 때 올릴 것이 없습니다.
 
 **설치 문장이 태그를 가리키기 전에 설치한 사이트는 예외입니다.** 그때의 설치 문장은 그날의 main 브랜치 코드를 가져왔고, 버전 번호는 여러 커밋 동안 `0.1.0-beta.1`로 같았습니다. 그래서 번호가 같아도 첫 태그(버전 `0.1.0-beta.1`)의 코드와 다를 수 있습니다. 설치 문장의 「저장소」 줄에 「main 브랜치」라고 적혀 있던 때 설치했다면, 번호가 같아도 아래 절차로 소개 페이지에 나온 버전을 한 번 올리세요. Sites는 로컬 프로젝트로 저장한 버전을 빌드에 쓴 Git 커밋과 연결해 두므로([Understand projects, versions, and deployments](https://learn.chatgpt.com/docs/sites?surface=app#understand-projects-versions-and-deployments)), ChatGPT에 「지금 배포된 버전이 어느 원보드 커밋으로 만든 것인지 알려 주세요」라고 물어 확인할 수도 있습니다.
 
@@ -203,7 +203,7 @@ Sites 공식 문서는 이전 버전 복원을 편집자는 할 수 없는 소�
 @Sites 이미 배포한 내 원보드(Wonboard) 사이트를 새 버전으로 올려 주세요. 새 사이트를 만들지 마세요.
 
 - 올릴 사이트: <내 사이트 주소>
-- 가져올 코드: https://github.com/jiwonschol/wonboard 저장소의 태그 <새 버전>. 저장소를 직접 가져올 수 없으면 멈추고, 제가 https://github.com/jiwonschol/wonboard/archive/refs/tags/<새 버전>.zip 파일을 첨부하도록 안내해 주세요.
+- 가져올 코드: https://github.com/onsoonlabs/wonboard 저장소의 태그 <새 버전>. 저장소를 직접 가져올 수 없으면 멈추고, 제가 https://github.com/onsoonlabs/wonboard/archive/refs/tags/<새 버전>.zip 파일을 첨부하도록 안내해 주세요.
 
 1. 위 사이트의 기존 Sites 프로젝트에 새 버전을 저장해 주세요. 태그의 `.openai/hosting.json`에는 프로젝트 ID가 없으니, 기존 사이트의 프로젝트 ID를 `project_id`로 넣어 연결해 주세요. D1 `DB`, R2 `MEDIA` 연결은 그대로 쓰고, 새 프로젝트나 새 DB·파일 저장소를 만들지 마세요.
 2. 설치 때처럼 `pnpm install --frozen-lockfile`과 `pnpm build:sites`로 빌드해 주세요. 1번의 `project_id` 말고는 코드와 설정을 고치지 마세요.
@@ -283,4 +283,4 @@ DB 변경이 있는 버전에서 달라지는 것:
 
 ## 문제 알리기
 
-[GitHub Issues](https://github.com/jiwonschol/wonboard/issues)에 어느 단계에서 막혔는지, 화면에 나온 안내, ChatGPT가 알려 준 오류를 적어 주세요. 연결 ID, 이메일, 사이트 주소처럼 나를 가리키는 값은 지우고 올려 주세요.
+[GitHub Issues](https://github.com/onsoonlabs/wonboard/issues)에 어느 단계에서 막혔는지, 화면에 나온 안내, ChatGPT가 알려 준 오류를 적어 주세요. 연결 ID, 이메일, 사이트 주소처럼 나를 가리키는 값은 지우고 올려 주세요.

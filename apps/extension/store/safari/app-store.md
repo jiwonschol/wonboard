@@ -17,9 +17,9 @@ Safari판은 사이드 패널이 없다. 도구 막대의 원보드 단추를 �
 - 가격: 무료(0원). 앱 내 구입 없음.
 - 연령 등급 설문: 모든 항목 「없음」. 사용자끼리 소통하는 기능, 웹 브라우징 기능 없음.
 - 저작권: 2026 Jiwon (LICENSE와 같은 표기)
-- 지원 URL: https://github.com/jiwonschol/wonboard/issues
-- 마케팅 URL: https://jiwonschol.github.io/wonboard/
-- 개인정보 처리방침 URL: https://jiwonschol.github.io/wonboard/privacy.html#extension
+- 지원 URL: https://github.com/onsoonlabs/wonboard/issues
+- 마케팅 URL: https://onsoonlabs.github.io/wonboard/
+- 개인정보 처리방침 URL: https://onsoonlabs.github.io/wonboard/privacy.html#extension
 
 ## 키워드 (100자 이하, 쉼표로 구분)
 

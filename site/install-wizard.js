@@ -3,7 +3,7 @@
 const steps = Array.from(document.querySelectorAll(".wstep"));
 const progress = document.getElementById("wizard-progress");
 const storageKey = "wonboard-install-step";
-const issues = "https://github.com/jiwonschol/wonboard/issues/new";
+const issues = "https://github.com/onsoonlabs/wonboard/issues/new";
 const last = steps.length - 1;
 
 function saved() {

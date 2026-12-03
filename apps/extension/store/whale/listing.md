@@ -61,9 +61,9 @@ Wonboard is free and will stay free. It is open source under the MIT license; th
 
 - 분류: 생산성(또는 가장 가까운 「도구」류)
 - 가격: 무료
-- 홈페이지: https://jiwonschol.github.io/wonboard/
-- 문의: https://github.com/jiwonschol/wonboard/issues
-- 개인정보 처리방침: https://jiwonschol.github.io/wonboard/privacy.html#extension
+- 홈페이지: https://onsoonlabs.github.io/wonboard/
+- 문의: https://github.com/onsoonlabs/wonboard/issues
+- 개인정보 처리방침: https://onsoonlabs.github.io/wonboard/privacy.html#extension
 
 ## 심사 메모 (심사자에게 남기는 칸이 있으면 붙여넣기)
 

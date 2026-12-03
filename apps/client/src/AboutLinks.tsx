@@ -3,9 +3,9 @@ import { translator } from "@wonboard/locales";
 import { version } from "../../../package.json";
 
 export const appVersion = version;
-const privacyUrl = "https://jiwonschol.github.io/wonboard/privacy.html";
-const issuesUrl = "https://github.com/jiwonschol/wonboard/issues";
-export const installGuideUrl = "https://github.com/jiwonschol/wonboard/blob/main/docs/install/README.md";
+const privacyUrl = "https://onsoonlabs.github.io/wonboard/privacy.html";
+const issuesUrl = "https://github.com/onsoonlabs/wonboard/issues";
+export const installGuideUrl = "https://github.com/onsoonlabs/wonboard/blob/main/docs/install/README.md";
 
 /** 베타 표시와 버전, 개인정보 안내, 문의 창구. 편집 화면의 더 보기와 로그인·설치 화면이 함께 쓴다. */
 export function AboutLinks({ locale }: { locale: Locale }) {

@@ -26,7 +26,7 @@ npx -y pnpm@11.19.0 build:extension
 | `screenshots/ko-1-editor.png`, `ko-2-spelling.png`, `en-1-editor.png`, `en-2-spelling.png` | 세 스토어 스크린샷(1280×800) |
 
 **제출 전에 한 번 확인할 것.**
-- 개인정보 안내 주소 https://jiwonschol.github.io/wonboard/privacy.html#extension 을 열어 「브라우저 확장판」 절이 보이는지 본다. 이 절은 이 PR이 머지되고 소개 사이트가 다시 배포돼야 보인다. 소개 사이트 배포(pages 워크플로)는 `v0.2.0-beta.1` 태그가 원격에 있어야 통과한다.
+- 개인정보 안내 주소 https://onsoonlabs.github.io/wonboard/privacy.html#extension 을 열어 「브라우저 확장판」 절이 보이는지 본다. 이 절은 이 PR이 머지되고 소개 사이트가 다시 배포돼야 보인다. 소개 사이트 배포(pages 워크플로)는 `v0.2.0-beta.1` 태그가 원격에 있어야 통과한다.
 - 계획서 §6 "지원이 정할 것" 1번(아이콘 역방향 이미지 검색과 KIPRIS 상표 검색)을 할지 정한다. 제출 뒤에 아이콘을 바꾸면 세 스토어 모두 다시 심사를 받는다.
 
 ## 1. 크롬 웹스토어

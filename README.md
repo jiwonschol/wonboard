@@ -34,7 +34,7 @@ Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 
 - **Windows 데스크톱판은 베타에서 뺍니다.** 실제 Windows 기기에서 확인한 적이 없습니다. Windows에서는 크롬이나 웨일 확장을 쓰세요.
 - **글을 옮기는 길은 ZIP 백업입니다.** 브라우저 확장, 데스크톱판, Sites판 사이에는 자동 동기화가 없습니다. 한쪽에서 「PC 저장」의 백업(.zip)을 받아 다른 쪽의 「백업 가져오기」로 엽니다.
 - **Sites판은 실험판입니다.** 0.1.0-beta 동안 기본 설치 경로였지만, 2027년 2월부터 ChatGPT Sites 호스팅에 요금이 붙고 다른 사람의 계정에서 설치해 본 적이 없어 실험판으로 돌렸습니다. 코드와 설치 안내는 그대로 둡니다.
-- 글과 사진이 어디에 저장되고 무엇이 밖으로 나가는지는 [개인정보·저장 안내](https://jiwonschol.github.io/wonboard/privacy.html)에, 문의와 문제 제기는 [GitHub Issues](https://github.com/jiwonschol/wonboard/issues)에 있습니다. 두 곳 모두 앱의 「더 보기」에서 열 수 있습니다.
+- 글과 사진이 어디에 저장되고 무엇이 밖으로 나가는지는 [개인정보·저장 안내](https://onsoonlabs.github.io/wonboard/privacy.html)에, 문의와 문제 제기는 [GitHub Issues](https://github.com/onsoonlabs/wonboard/issues)에 있습니다. 두 곳 모두 앱의 「더 보기」에서 열 수 있습니다.
 
 ## 왜 원보드인가
 
@@ -48,7 +48,7 @@ Wonboard는 글과 사진을 한곳에서 작성하고 보관한 뒤, 원하는 
 
 Sites판은 자신의 ChatGPT 사이트에 설치해 글과 사진을 보관합니다. 로그인은 ChatGPT 로그인 하나입니다.
 
-1. [설치 마법사](https://jiwonschol.github.io/wonboard/install.html)를 엽니다. 단계마다 할 일과 확인할 화면을 보여 주고, 3단계에서 설치 문장을 복사합니다. 마법사 없이 하려면 [설치 문장](docs/install/install-prompt.txt)을 통째로 복사합니다.
+1. [설치 마법사](https://onsoonlabs.github.io/wonboard/install.html)를 엽니다. 단계마다 할 일과 확인할 화면을 보여 주고, 3단계에서 설치 문장을 복사합니다. 마법사 없이 하려면 [설치 문장](docs/install/install-prompt.txt)을 통째로 복사합니다.
 2. ChatGPT 화면 위쪽에서 **Work**를 고르고(처음 열면 Chat이 골라져 있고, Chat에는 Sites가 없습니다) 입력창에 설치 문장을 붙여넣어 보냅니다. 그러면 ChatGPT가 설치 문장에 적힌 버전(태그)의 코드를 가져와 내 사이트에 배포합니다. 같은 설치 문장으로 설치한 사람은 같은 버전을 받습니다.
 3. 배포가 끝나면 열리는 사이트 미리보기 화면(없으면 사이트 주소를 새 탭에서 열고 사이트를 만든 계정으로 로그인)에서 원보드의 안내를 확인합니다. 새 사이트를 처음 연 로그인 계정이 소유자가 되고, 안내를 확인하면 글쓰기 공간이 열립니다.
 4. 각 단계에서 보게 될 화면, 막혔을 때 할 일, 그만 쓰는 방법은 [단계별 설치 안내](docs/install/README.md)에 있습니다.
@@ -82,7 +82,7 @@ Sites판은 자신의 ChatGPT 사이트에 설치해 글과 사진을 보관합�
 
 Sites판은 ChatGPT 로그인을 사용합니다. 소유자가 아직 없는 새 사이트에 처음 로그인한 계정이 소유자로 기록되고, 그 뒤에는 다른 계정이 로그인해도 글과 사진을 열 수 없습니다. 그래서 배포가 끝나면 사이트 접근 범위를 넓히기 전에 설치한 본인이 먼저 로그인합니다. 회사·학교 워크스페이스의 관리자처럼 다른 계정이 먼저 로그인해 소유자가 잘못 정해졌다면 환경 값 `WONBOARD_OWNER_ID`로 바로잡습니다. 이 값이 있으면 기록된 소유자보다 우선합니다. 순서는 [단계별 설치 안내](docs/install/README.md#소유자를-직접-정하거나-바로잡기)에, 환경 값 설정 방법은 [공식 설정 안내](https://learn.chatgpt.com/docs/sites?surface=app#configure-runtime-environment-values)에 있습니다. 이름·이메일로 소유자를 지정하지 않습니다.
 
-원보드는 중앙 서버, 회원 DB, 분석 도구를 두지 않습니다. 판별 저장 위치, 밖으로 나가는 것, 수집하지 않는 것은 [개인정보·저장 안내](https://jiwonschol.github.io/wonboard/privacy.html)(한국어·영어) 한 페이지에 모았습니다. 사이트를 다른 사람이 방문하게 한다면 방문자에게 정보의 수집·이용을 설명할 책임은 설치한 본인에게 있습니다.
+원보드는 중앙 서버, 회원 DB, 분석 도구를 두지 않습니다. 판별 저장 위치, 밖으로 나가는 것, 수집하지 않는 것은 [개인정보·저장 안내](https://onsoonlabs.github.io/wonboard/privacy.html)(한국어·영어) 한 페이지에 모았습니다. 사이트를 다른 사람이 방문하게 한다면 방문자에게 정보의 수집·이용을 설명할 책임은 설치한 본인에게 있습니다.
 
 ### 그만 쓰기
 
@@ -134,7 +134,7 @@ Sites 기능은 다음 문서를 정본으로 참조합니다. 원보드의 저�
 - **브라우저 확장(크롬·웨일·Safari):** 같은 편집기를 확장 페이지로 띄우고, 글과 사진을 브라우저 안(IndexedDB)에 저장합니다. 크롬은 자동 시험으로, 웨일은 압축 해제한 확장으로 작성·사진·재시작 복원을 확인했습니다. Mac Safari와 iPad 시뮬레이터의 확인 결과는 [확장 계획서](docs/planning/browser-extension-plan-2026-11-30.md) §8에 있습니다. 스토어 제출 순서는 [스토어 제출 안내](docs/install/store-submission.md)에 있습니다.
 - **Sites판(실험판):** 개인 문서 저장, 비공개 원본과 공개 게시 이미지 분리, 「공유하기」(사진 공개와 HTML 준비)를 구현했습니다. 실제 설치와 동작은 만든 사람의 계정에서만 확인했고, 다른 계정과 운영 안정성 검증은 남아 있습니다.
 - **데스크톱판:** 공유 편집기와 이 컴퓨터 저장을 구현했습니다. 확인 범위와 빠진 것은 [데스크톱판](#데스크톱판)에 적었습니다.
-- **한영 통합 검사:** 자체 검사기가 한국어 철자·띄어쓰기와 영어 철자·일부 문법 수정안을 제공합니다. [정확도 재점검](https://github.com/jiwonschol/wonboard/issues/6)이 진행 중이며 문맥 전체를 판단하지는 못합니다.
+- **한영 통합 검사:** 자체 검사기가 한국어 철자·띄어쓰기와 영어 철자·일부 문법 수정안을 제공합니다. [정확도 재점검](https://github.com/onsoonlabs/wonboard/issues/6)이 진행 중이며 문맥 전체를 판단하지는 못합니다.
 - **설치:** 확장은 세 스토어에 등록하는 중입니다. Sites판의 설치 문장과 단계별 안내는 실험판으로 남겨 두었고, 다른 계정에서의 설치는 확인되지 않았습니다.
 - **향후 작업:** 게시판 프리셋, MCP, 저장·게시의 운영 안정성 검증이 남아 있습니다.
 
@@ -152,7 +152,7 @@ Wonboard is in beta (0.2.0-beta.1). It is free and will stay free, with no sign-
 
 The Sites edition, which you install on your own ChatGPT site, is now experimental. It was the main installation path during 0.1.0-beta, but ChatGPT Sites hosting is charged from February 1, 2027 and installation has never been verified on another person's account. Its code and the Korean [step-by-step guide](docs/install/README.md) remain for people who need Share, which prepares public photo URLs and HTML; Share requires a paid ChatGPT plan, and every time a reader opens a shared photo it uses your plan's Sites allowance ([Sites usage and cost](https://learn.chatgpt.com/docs/sites/usage-and-cost), checked December 2, 2026). If you start writing now, use the browser extension.
 
-The desktop edition is a companion for people who need an app outside the browser. It stores writing on the computer without sign-in and has no sharing. No installer is distributed during the beta, so you [build it yourself](docs/desktop.md); it has been checked by hand once on an Apple Silicon Mac, and Windows is excluded from the beta because it has never been checked on a real device. The desktop edition (Electron) is not published to the Mac App Store; the Safari extension is distributed through the App Store. Documents move between the browser extension, the desktop edition and the Sites edition through ZIP backup and restore; there is no automatic synchronization. Where data is stored and what leaves is described in the [privacy and storage guide](https://jiwonschol.github.io/wonboard/privacy.html#english). Permanent hosting and identical rendering across all communities are not guaranteed.
+The desktop edition is a companion for people who need an app outside the browser. It stores writing on the computer without sign-in and has no sharing. No installer is distributed during the beta, so you [build it yourself](docs/desktop.md); it has been checked by hand once on an Apple Silicon Mac, and Windows is excluded from the beta because it has never been checked on a real device. The desktop edition (Electron) is not published to the Mac App Store; the Safari extension is distributed through the App Store. Documents move between the browser extension, the desktop edition and the Sites edition through ZIP backup and restore; there is no automatic synchronization. Where data is stored and what leaves is described in the [privacy and storage guide](https://onsoonlabs.github.io/wonboard/privacy.html#english). Permanent hosting and identical rendering across all communities are not guaranteed.
 
 ## 개발자용 로컬 실행 / Developer preview
 
@@ -186,6 +186,6 @@ The browser extension is the main edition; the experimental Sites edition remain
 
 ## 소식과 문제 제기
 
-문의 창구는 [GitHub Issues](https://github.com/jiwonschol/wonboard/issues)입니다. 문제와 제안을 남겨 주세요. 새 버전 소식은 [Releases](https://github.com/jiwonschol/wonboard/releases)와 [릴리스 RSS](https://github.com/jiwonschol/wonboard/releases.atom)에 올라옵니다.
+문의 창구는 [GitHub Issues](https://github.com/onsoonlabs/wonboard/issues)입니다. 문제와 제안을 남겨 주세요. 새 버전 소식은 [Releases](https://github.com/onsoonlabs/wonboard/releases)와 [릴리스 RSS](https://github.com/onsoonlabs/wonboard/releases.atom)에 올라옵니다.
 
 See [implementation plan](docs/planning/web-first-plan.md), [progress and remaining checks](docs/planning/progress.md), and [Gnuboard dependency research](docs/reference/gnuboard-open-source.md). Wonboard's own code is MIT; third-party components retain their respective licenses. See `public/THIRD_PARTY_NOTICES.txt` and any component-specific notices included with the version you use.
