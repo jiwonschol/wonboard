@@ -98,7 +98,7 @@ if (shotBytes > 1.5 * 1024 * 1024) problems.push(`설치 마법사 이미지가 
 
 // 설치 문장은 package.json 버전의 태그를 가져오고, ZIP 주소도 같은 태그를 가리킨다. 안내와 소개 페이지는
 // 태그를 직접 적지 않고 설치 문장과 위 자리를 따른다. main 브랜치 ZIP은 설치한 날마다 코드가 달라지므로 쓰지 않는다.
-const repository = "https://github.com/jiwonschol/wonboard";
+const repository = "https://github.com/onsoonlabs/wonboard";
 if (!prompt.includes(`저장소: ${repository} (태그 ${tag})`))
   problems.push(`설치 문장의 저장소 줄이 package.json 버전의 태그(${tag})를 가리키지 않습니다. 새 릴리스라면 pnpm build:site --write-tag로 맞추세요.`);
 if (!prompt.includes(`${repository}/archive/refs/tags/${tag}.zip`))

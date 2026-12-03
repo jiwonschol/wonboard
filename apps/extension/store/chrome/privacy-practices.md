@@ -48,6 +48,6 @@ Clicking the toolbar button opens the editor in Chrome's side panel, so the user
 
 ## Privacy policy URL
 
-https://jiwonschol.github.io/wonboard/privacy.html#extension
+https://onsoonlabs.github.io/wonboard/privacy.html#extension
 
 (이 PR이 머지되고 소개 사이트가 다시 배포된 뒤에 `#extension` 절이 보인다. 제출 전에 주소를 열어 「브라우저 확장판」 절이 있는지 확인한다.)

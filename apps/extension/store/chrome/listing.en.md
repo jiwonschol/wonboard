@@ -42,6 +42,6 @@ Wonboard is free and will stay free. It is open source under the MIT license; th
 
 ## Additional fields
 
-- Homepage URL: https://jiwonschol.github.io/wonboard/
-- Support URL: https://github.com/jiwonschol/wonboard/issues
+- Homepage URL: https://onsoonlabs.github.io/wonboard/
+- Support URL: https://github.com/onsoonlabs/wonboard/issues
 - Mature content: off.
